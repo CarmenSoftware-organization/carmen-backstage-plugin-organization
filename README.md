@@ -1,4 +1,4 @@
-# backstage-plugin-organization
+# carmen-backstage-plugin-organization
 
 Organization plugin for [Carmen Blue Backstage](https://github.com/CarmenSoftware-organization/carmen-backstage).
 
@@ -8,7 +8,7 @@ registers `plugin.ts` in `src/plugins/registry.ts`.
 ## Install in the host
 
 ```bash
-git submodule add https://github.com/CarmenSoftware-organization/backstage-plugin-organization.git src/plugins/organization
+git submodule add https://github.com/CarmenSoftware-organization/carmen-backstage-plugin-organization.git src/plugins/organization
 ```
 
 The mount path must be exactly `src/plugins/organization`: the plugin imports core
