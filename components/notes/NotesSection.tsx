@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Loader2, StickyNote } from 'lucide-react';
-import { Button } from '../ui/button';
-import { Skeleton } from '../ui/skeleton';
-import { EmptyState } from '../EmptyState';
-import { useAuth } from '../../context/AuthContext';
-import { useI18n } from '../../hooks/useI18n';
+import { Button } from '../../../../components/ui/button';
+import { Skeleton } from '../../../../components/ui/skeleton';
+import { EmptyState } from '../../../../components/EmptyState';
+import { useAuth } from '../../../../context/AuthContext';
+import { useI18n } from '../../../../hooks/useI18n';
 import { NoteComposer } from './NoteComposer';
 import { NoteItem } from './NoteItem';
 import { NoteFilesPanel } from './NoteFilesPanel';
 import { DeletedNotesList } from './DeletedNotesList';
 import { NoteHistorySheet } from './NoteHistorySheet';
 import { useNotes } from './useNotes';
-import { cn } from '../../lib/utils';
-import type { Note } from '../../types';
-import type { TKey } from '../../i18n/types';
+import { cn } from '../../../../lib/utils';
+import type { Note } from '../../../../types';
+import type { TKey } from '../../../../i18n/types';
 import type { NotesAdapter, NotesPermissionKeys } from './types';
 
 interface NotesSectionProps {

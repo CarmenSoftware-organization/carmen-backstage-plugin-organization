@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CardHeader } from '../../components/ui/card';
+import { CardHeader } from '../../../../components/ui/card';
 
 interface LicenseSectionHeaderProps {
   title: ReactNode;

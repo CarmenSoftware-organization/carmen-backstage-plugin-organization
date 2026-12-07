@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import { X } from 'lucide-react';
-import { Button } from '../../components/ui/button';
-import { useI18n } from '../../hooks/useI18n';
+import { Button } from '../../../../components/ui/button';
+import { useI18n } from '../../../../hooks/useI18n';
 
 export interface BulkAction {
   key: string;

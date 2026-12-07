@@ -1,11 +1,11 @@
-import api from './api';
+import api from '../../../services/api';
 import type {
   ApiListResponse,
   Note,
   NoteFile,
   NoteHistoryEntry,
   NotesResponse,
-} from '../types';
+} from '../../../types';
 
 const BASE = (businessUnitId: string) => `/api-system/business-units/${businessUnitId}/notes`;
 

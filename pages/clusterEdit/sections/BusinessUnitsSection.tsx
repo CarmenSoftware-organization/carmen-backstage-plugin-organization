@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { RefreshCw, Pencil } from 'lucide-react';
-import { Badge } from '../../../components/ui/badge';
-import { Button } from '../../../components/ui/button';
+import { Badge } from '../../../../../components/ui/badge';
+import { Button } from '../../../../../components/ui/button';
 import {
   Table,
   TableBody,
@@ -9,17 +9,17 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '../../../components/ui/table';
-import Can from '../../../components/Can';
-import { AuditMeta } from '../../../components/AuditMeta';
-import { SortableTableHead } from '../../../components/SortableTableHead';
+} from '../../../../../components/ui/table';
+import Can from '../../../../../components/Can';
+import { AuditMeta } from '../../../../../components/AuditMeta';
+import { SortableTableHead } from '../../../../../components/SortableTableHead';
 import { TableToolbar } from '../TableToolbar';
-import { cycleSort, sortRows, type SortState } from '../../../utils/tableSort';
-import { HIT_SLOP_44 } from '../../../lib/hitSlop';
-import { rankBusinessUnits, countOverLimit } from '../../../utils/businessUnitRank';
-import { latestActor } from '../../../utils/audit';
-import type { BusinessUnit } from '../../../types';
-import { useI18n } from '../../../hooks/useI18n';
+import { cycleSort, sortRows, type SortState } from '../../../../../utils/tableSort';
+import { HIT_SLOP_44 } from '../../../../../lib/hitSlop';
+import { rankBusinessUnits, countOverLimit } from '../../../../../utils/businessUnitRank';
+import { latestActor } from '../../../../../utils/audit';
+import type { BusinessUnit } from '../../../../../types';
+import { useI18n } from '../../../../../hooks/useI18n';
 
 export interface BusinessUnitsSectionProps {
   clusterId: string;

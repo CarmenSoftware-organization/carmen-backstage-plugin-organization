@@ -15,8 +15,8 @@ import storageQuotaService from '../../../services/storageQuotaService';
 import { getErrorDetail } from '../../../utils/errorParser';
 import { formatBytes } from '../../../utils/storageQuota';
 import type { BuStorageQuotaView, StorageQuotaPatch, StorageReclaimJob } from '../../../types';
-import { StorageMeter } from './StorageMeter';
-import { LicenseSectionHeader } from '../../businessUnitEdit/LicenseSectionHeader';
+import { StorageMeter } from '../../../shared/tenancy/clusterAdmin/businessUnitForm/StorageMeter';
+import { LicenseSectionHeader } from '../pages/businessUnitEdit/LicenseSectionHeader';
 import { relativeTime } from '../../../utils/relativeTime';
 import { useDbQuotaOn } from '../../../hooks/useDbQuotaOn';
 

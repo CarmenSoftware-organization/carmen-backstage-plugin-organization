@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { RefreshCw, UserPlus, Trash2 } from 'lucide-react';
-import { Badge } from '../../../components/ui/badge';
-import { Button } from '../../../components/ui/button';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
+import { Badge } from '../../../../../components/ui/badge';
+import { Button } from '../../../../../components/ui/button';
+import { ConfirmDialog } from '../../../../../components/ui/confirm-dialog';
 import {
   Table,
   TableBody,
@@ -10,18 +10,18 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '../../../components/ui/table';
+} from '../../../../../components/ui/table';
 import { TableToolbar } from '../TableToolbar';
 import { BulkActionBar, type BulkAction } from '../BulkActionBar';
 import { InlineCell } from '../InlineCell';
-import { SortableTableHead } from '../../../components/SortableTableHead';
-import { cycleSort, sortRows, type SortState } from '../../../utils/tableSort';
-import { HIT_SLOP_44 } from '../../../lib/hitSlop';
-import type { ClusterUser } from '../../../types';
-import { SeatCell } from '../../../components/clusterSeat/SeatCell';
+import { SortableTableHead } from '../../../../../components/SortableTableHead';
+import { cycleSort, sortRows, type SortState } from '../../../../../utils/tableSort';
+import { HIT_SLOP_44 } from '../../../../../lib/hitSlop';
+import type { ClusterUser } from '../../../../../types';
+import { SeatCell } from '../../../../../components/clusterSeat/SeatCell';
 import { SeatActions } from '../../../components/clusterSeat/SeatActions';
-import { SeatOverQuotaBanner } from '../../../components/clusterSeat/SeatOverQuotaBanner';
-import { useI18n } from '../../../hooks/useI18n';
+import { SeatOverQuotaBanner } from '../../../../../components/clusterSeat/SeatOverQuotaBanner';
+import { useI18n } from '../../../../../hooks/useI18n';
 
 export interface UsersSectionProps {
   clusterId: string;

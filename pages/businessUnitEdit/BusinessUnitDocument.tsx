@@ -1,24 +1,24 @@
-import { Card } from '../../components/ui/card';
-import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
+import { Card } from '../../../../components/ui/card';
+import { Badge } from '../../../../components/ui/badge';
+import { Button } from '../../../../components/ui/button';
 import { useState } from 'react';
 import { Copy } from 'lucide-react';
-import { ClusterPicker } from '../../components/ClusterPicker';
-import type { ClusterOption } from '../../hooks/useClusterSearch';
-import { useI18n } from '../../hooks/useI18n';
-import type { BusinessUnitConfig, TenantCurrency } from '../../types';
-import type { BusinessUnitFormData, DefaultCurrency } from './types';
-import { BU_ALIAS_MAX } from './types';
-import { InlineField, type InlineEditorContext, type InlineOption, type InlineWidth } from './InlineField';
-import { Group } from './shared';
-import { cn } from '../../lib/utils';
-import { brandInitials } from '../../components/BrandMark';
+import { ClusterPicker } from '../../../../components/ClusterPicker';
+import type { ClusterOption } from '../../../../hooks/useClusterSearch';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { BusinessUnitConfig, TenantCurrency } from '../../../../types';
+import type { BusinessUnitFormData, DefaultCurrency } from '../../../../shared/tenancy/businessUnitEdit/types';
+import { BU_ALIAS_MAX } from '../../../../shared/tenancy/businessUnitEdit/types';
+import { InlineField, type InlineEditorContext, type InlineOption, type InlineWidth } from '../../../../shared/tenancy/businessUnitEdit/InlineField';
+import { Group } from '../../../../shared/tenancy/businessUnitEdit/shared';
+import { cn } from '../../../../lib/utils';
+import { brandInitials } from '../../../../components/BrandMark';
 import CalculationSettingsSection from './sections/CalculationSettingsSection';
 import NumberFormatsSection from './sections/NumberFormatsSection';
 import ConfigurationSection from './sections/ConfigurationSection';
 import AttachmentPolicySection, { type AttachmentPolicyValue } from './sections/AttachmentPolicySection';
 import DatabaseConnectionSection from './sections/DatabaseConnectionSection';
-import { LICENSE_SECTION_IDS } from './LicenseSummaryStrip';
+import { LICENSE_SECTION_IDS } from '../../../../shared/tenancy/businessUnitEdit/LicenseSummaryStrip';
 import BusinessUnitTabs, { type BuTab, type BuTabId } from './BusinessUnitTabs';
 
 interface BusinessUnitDocumentProps {

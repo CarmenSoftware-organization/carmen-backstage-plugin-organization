@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 
 // Mock the shell so no AuthContext/Sidebar is needed.
-vi.mock('../components/Layout', () => ({
+vi.mock('../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 // Mutable auth so a test can revoke cluster.update/cluster.create. `Can` (the REAL
@@ -15,13 +15,13 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../context/AuthContext', () => ({
+vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 
 // Mock data deps.
 const listResponse = { data: [], paginate: { total: 0, page: 1, perpage: 10 } };
-vi.mock('../services/clusterService', () => ({
+vi.mock('../../../services/clusterService', () => ({
   default: {
     getById: vi.fn(),
     create: vi.fn(),
@@ -31,13 +31,13 @@ vi.mock('../services/clusterService', () => ({
     uploadAvatar: vi.fn(),
   },
 }));
-vi.mock('../services/businessUnitService', () => ({
+vi.mock('../../../services/businessUnitService', () => ({
   default: { getAll: vi.fn() },
 }));
-vi.mock('../services/userService', () => ({
+vi.mock('../../../services/userService', () => ({
   default: { getAll: vi.fn() },
 }));
-vi.mock('../services/api', () => ({
+vi.mock('../../../services/api', () => ({
   default: {
     get: vi.fn(),
     post: vi.fn(),
@@ -47,11 +47,11 @@ vi.mock('../services/api', () => ({
 }));
 
 import ClusterEdit from './ClusterEdit';
-import clusterService from '../services/clusterService';
-import businessUnitService from '../services/businessUnitService';
-import userService from '../services/userService';
-import api from '../services/api';
-import { PERPETUAL_END_DATE } from '../utils/clusterLicense';
+import clusterService from '../../../services/clusterService';
+import businessUnitService from '../../../services/businessUnitService';
+import userService from '../../../services/userService';
+import api from '../../../services/api';
+import { PERPETUAL_END_DATE } from '../../../utils/clusterLicense';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

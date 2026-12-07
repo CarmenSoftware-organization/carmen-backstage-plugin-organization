@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Input } from '../../../components/ui/input';
-import { Label } from '../../../components/ui/label';
-import { Button } from '../../../components/ui/button';
+import { Input } from '../../../../../components/ui/input';
+import { Label } from '../../../../../components/ui/label';
+import { Button } from '../../../../../components/ui/button';
 import {
   Table,
   TableBody,
@@ -9,15 +9,15 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '../../../components/ui/table';
+} from '../../../../../components/ui/table';
 import { Plus, Trash2 } from 'lucide-react';
-import { CollapsibleSection, selectClassName } from '../shared';
-import { useI18n } from '../../../hooks/useI18n';
-import type { BusinessUnitConfig } from '../../../types';
-import type { SectionFieldProps } from '../types';
-import { SortableTableHead } from '../../../components/SortableTableHead';
+import { CollapsibleSection, selectClassName } from '../../../../../shared/tenancy/businessUnitEdit/shared';
+import { useI18n } from '../../../../../hooks/useI18n';
+import type { BusinessUnitConfig } from '../../../../../types';
+import type { SectionFieldProps } from '../../../../../shared/tenancy/businessUnitEdit/types';
+import { SortableTableHead } from '../../../../../components/SortableTableHead';
 import { isAttachmentKey } from '../../../constants/attachmentTypes';
-import { cycleSort, sortRows, type SortState } from '../../../utils/tableSort';
+import { cycleSort, sortRows, type SortState } from '../../../../../utils/tableSort';
 
 interface ConfigurationSectionProps extends SectionFieldProps {
   onConfigChange: (index: number, field: keyof BusinessUnitConfig, value: string) => void;

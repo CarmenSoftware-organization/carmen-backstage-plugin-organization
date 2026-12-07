@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import api from '../../services/api';
-import userService from '../../services/userService';
-import { getErrorDetail } from '../../utils/errorParser';
-import { useI18n } from '../../hooks/useI18n';
-import type { ClusterUser } from '../../types';
+import api from '../../../../services/api';
+import userService from '../../../../services/userService';
+import { getErrorDetail } from '../../../../utils/errorParser';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { ClusterUser } from '../../../../types';
 
 export interface SearchUser {
   id: string;

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { cn } from '../../lib/utils';
+import { cn } from '../../../../lib/utils';
 import { useScrollSpy } from './useScrollSpy';
-import { useI18n } from '../../hooks/useI18n';
+import { useI18n } from '../../../../hooks/useI18n';
 
 export interface NavItem {
   id: string;

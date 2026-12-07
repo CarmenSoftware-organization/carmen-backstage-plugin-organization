@@ -1,7 +1,7 @@
 import React from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
-import { BrandingImageUpload } from '../../components/BrandingImageUpload';
-import { useI18n } from '../../hooks/useI18n';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../components/ui/card';
+import { BrandingImageUpload } from '../../../../components/BrandingImageUpload';
+import { useI18n } from '../../../../hooks/useI18n';
 
 interface BusinessUnitBrandingCardProps {
   logoUrl: string;

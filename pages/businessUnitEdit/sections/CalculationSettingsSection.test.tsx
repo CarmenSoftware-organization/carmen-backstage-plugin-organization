@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import CalculationSettingsSection from './CalculationSettingsSection';
-import { initialFormData } from '../types';
-import type { SectionFieldProps } from '../types';
-import type { TenantCurrency } from '../../../types';
+import { initialFormData } from '../../../../../shared/tenancy/businessUnitEdit/types';
+import type { SectionFieldProps } from '../../../../../shared/tenancy/businessUnitEdit/types';
+import type { TenantCurrency } from '../../../../../types';
 
 const label = () => 'Average';
 

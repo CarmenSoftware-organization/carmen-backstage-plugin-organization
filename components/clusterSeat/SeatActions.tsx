@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Button } from '../ui/button';
-import { ConfirmDialog } from '../ui/confirm-dialog';
-import { useI18n } from '../../hooks/useI18n';
-import { seatUserLabel, useSeatActions } from './useSeatActions';
-import type { ClusterUser } from '../../types';
+import { Button } from '../../../../components/ui/button';
+import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
+import { useI18n } from '../../../../hooks/useI18n';
+import { seatUserLabel, useSeatActions } from '../../../../components/clusterSeat/useSeatActions';
+import type { ClusterUser } from '../../../../types';
 
 interface SeatActionsProps {
   user: ClusterUser;

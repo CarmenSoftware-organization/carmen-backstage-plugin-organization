@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, within, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-vi.mock('../services/tenantMigrationService', () => ({
+vi.mock('../../../services/tenantMigrationService', () => ({
   default: { getStatus: vi.fn(), deploy: vi.fn(), deployStream: vi.fn() },
 }));
 vi.mock('sonner', () => ({
@@ -10,7 +10,7 @@ vi.mock('sonner', () => ({
 }));
 
 import TenantMigrationCard from './TenantMigrationCard';
-import tenantMigrationService from '../services/tenantMigrationService';
+import tenantMigrationService from '../../../services/tenantMigrationService';
 
 const PENDING = [
   '20260318094751_add_product_name_sku_localname',
@@ -66,7 +66,7 @@ describe('TenantMigrationCard', () => {
   it('renders a progress bar and live log from streamed events, then finalizes', async () => {
     const user = userEvent.setup();
     // hold the stream unresolved so we can assert the bar while deploying === true
-    let resolveStream: (s: import('../types').DeploySummary) => void;
+    let resolveStream: (s: import('../../../types').DeploySummary) => void;
     vi.mocked(tenantMigrationService.deployStream).mockImplementation((_buId, onEvent) =>
       new Promise((resolve) => {
         onEvent({ type: 'start', bu_id: 'bu-1', bu_code: 'CARMEN-AVG', total: 3 });

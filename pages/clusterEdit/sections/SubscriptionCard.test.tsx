@@ -4,7 +4,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 
-vi.mock('../../../services/subscriptionService', () => ({
+vi.mock('../../../../../services/subscriptionService', () => ({
   default: { getAll: vi.fn() },
 }));
 
@@ -15,13 +15,13 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../../../context/AuthContext', () => ({
+vi.mock('../../../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 
 import { SubscriptionCard } from './SubscriptionCard';
-import subscriptionService from '../../../services/subscriptionService';
-import type { Subscription } from '../../../types';
+import subscriptionService from '../../../../../services/subscriptionService';
+import type { Subscription } from '../../../../../types';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

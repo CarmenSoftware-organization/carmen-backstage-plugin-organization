@@ -1,10 +1,10 @@
 import React from 'react';
-import { Input } from '../../../components/ui/input';
-import { Label } from '../../../components/ui/label';
-import { CollapsibleSection, ReadOnlyText } from '../shared';
-import { useI18n } from '../../../hooks/useI18n';
-import type { SectionFieldProps } from '../types';
-import { previewNumberFormat, type FormatPreview } from './numberFormatPreview';
+import { Input } from '../../../../../components/ui/input';
+import { Label } from '../../../../../components/ui/label';
+import { CollapsibleSection, ReadOnlyText } from '../../../../../shared/tenancy/businessUnitEdit/shared';
+import { useI18n } from '../../../../../hooks/useI18n';
+import type { SectionFieldProps } from '../../../../../shared/tenancy/businessUnitEdit/types';
+import { previewNumberFormat, type FormatPreview } from '../../../../../shared/tenancy/businessUnitEdit/sections/numberFormatPreview';
 
 /**
  * One JSON blob field plus a live rendering of what it produces. The preview is the point

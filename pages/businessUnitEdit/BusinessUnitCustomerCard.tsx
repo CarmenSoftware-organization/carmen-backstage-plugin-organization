@@ -2,18 +2,18 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Loader2, Pencil, Unlink } from 'lucide-react';
 import { toast } from 'sonner';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
-import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
-import { Label } from '../../components/ui/label';
-import { ConfirmDialog } from '../../components/ui/confirm-dialog';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../components/ui/card';
+import { Badge } from '../../../../components/ui/badge';
+import { Button } from '../../../../components/ui/button';
+import { Label } from '../../../../components/ui/label';
+import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
 import { CustomerPicker } from '../../components/CustomerPicker';
 import customerService from '../../services/customerService';
 import { customerErrorKind, linkedElsewhereCustomer } from '../customerEdit/customerErrors';
-import { devLog, parseApiError } from '../../utils/errorParser';
-import { useI18n } from '../../hooks/useI18n';
-import { useAuth } from '../../context/AuthContext';
-import type { BusinessUnit, CustomerOption } from '../../types';
+import { devLog, parseApiError } from '../../../../utils/errorParser';
+import { useI18n } from '../../../../hooks/useI18n';
+import { useAuth } from '../../../../context/AuthContext';
+import type { BusinessUnit, CustomerOption } from '../../../../types';
 
 type LinkedCustomer = NonNullable<BusinessUnit['customer']>;
 

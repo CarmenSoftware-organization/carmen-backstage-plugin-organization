@@ -2,12 +2,12 @@ import { useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Loader2, Paperclip, Send, X } from 'lucide-react';
 import { NoteFileIcon } from './NoteFileIcon';
-import { Button } from '../ui/button';
-import { Textarea } from '../ui/textarea';
-import { useUnsavedChanges } from '../../hooks/useUnsavedChanges';
-import { useI18n } from '../../hooks/useI18n';
-import { getErrorDetail } from '../../utils/errorParser';
-import type { Note } from '../../types';
+import { Button } from '../../../../components/ui/button';
+import { Textarea } from '../../../../components/ui/textarea';
+import { useUnsavedChanges } from '../../../../hooks/useUnsavedChanges';
+import { useI18n } from '../../../../hooks/useI18n';
+import { getErrorDetail } from '../../../../utils/errorParser';
+import type { Note } from '../../../../types';
 import { NOTE_ACCEPT, NOTE_MAX_FILES, validatePickedFiles } from './attachmentRules';
 import type { NotesAdapter } from './types';
 

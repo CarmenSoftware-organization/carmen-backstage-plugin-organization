@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { initialFormData } from './types';
-import type { BusinessUnitFormData } from './types';
+import { initialFormData } from '../../../../shared/tenancy/businessUnitEdit/types';
+import type { BusinessUnitFormData } from '../../../../shared/tenancy/businessUnitEdit/types';
 
 // Mutable auth so `<Can>` (the REAL component, rendered inside DatabaseConnectionSection —
 // never mocked here) has an AuthContext to read via useAuth(). Without this, mounting the
@@ -12,17 +12,17 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../../context/AuthContext', () => ({
+vi.mock('../../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 
-vi.mock('../../services/databasePoolService', () => ({
+vi.mock('../../../../services/databasePoolService', () => ({
   default: { getAll: vi.fn() },
 }));
 
 import BusinessUnitDocument from './BusinessUnitDocument';
 import { tabForField, type BuTab, type BuTabId } from './BusinessUnitTabs';
-import databasePoolService from '../../services/databasePoolService';
+import databasePoolService from '../../../../services/databasePoolService';
 
 beforeEach(() => {
   vi.mocked(databasePoolService.getAll).mockResolvedValue({ data: [] });

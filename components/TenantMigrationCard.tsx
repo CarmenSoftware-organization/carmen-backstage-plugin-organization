@@ -1,17 +1,17 @@
 import { useState, type ReactElement } from 'react';
 import { Database, Loader2, RefreshCw, Play, Wrench } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { ConfirmDialog } from './ui/confirm-dialog';
-import { Tooltip } from './ui/tooltip';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../../../components/ui/card';
+import { Button } from '../../../components/ui/button';
+import { Badge } from '../../../components/ui/badge';
+import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
+import { Tooltip } from '../../../components/ui/tooltip';
 import { toast } from 'sonner';
-import { handleMigrationError, parseFailedMigration } from '../utils/migrationError';
-import { getErrorDetail } from '../utils/errorParser';
-import { TenantMigrationResolveDialog } from './TenantMigrationResolveDialog';
-import tenantMigrationService from '../services/tenantMigrationService';
-import type { TenantMigrationStatus, ProgressEvent } from '../types';
-import { useI18n } from '../hooks/useI18n';
+import { handleMigrationError, parseFailedMigration } from '../../../utils/migrationError';
+import { getErrorDetail } from '../../../utils/errorParser';
+import { TenantMigrationResolveDialog } from '../../../components/TenantMigrationResolveDialog';
+import tenantMigrationService from '../../../services/tenantMigrationService';
+import type { TenantMigrationStatus, ProgressEvent } from '../../../types';
+import { useI18n } from '../../../hooks/useI18n';
 
 interface TenantMigrationCardProps {
   buId: string;

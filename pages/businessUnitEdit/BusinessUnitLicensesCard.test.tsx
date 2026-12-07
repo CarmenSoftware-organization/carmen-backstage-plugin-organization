@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import type { ComponentProps } from 'react';
 import BusinessUnitLicensesCard from './BusinessUnitLicensesCard';
-import type { BusinessUnitLicense } from '../../types';
+import type { BusinessUnitLicense } from '../../../../types';
 
 /**
  * เกณฑ์ "ใกล้หมดอายุ" ย้ายจาก constant ไปเป็นค่าตั้งใน Backstage Config คอมโพเนนต์จึงอ่านผ่าน
@@ -11,7 +11,7 @@ import type { BusinessUnitLicense } from '../../types';
  * จึงยังยืนยันพฤติกรรมเดียวกับก่อนเปลี่ยน
  * Mocked with 30, the former constant, so every assertion here still tests the same behaviour.
  */
-vi.mock('../../context/ExpiryThresholdContext', () => ({
+vi.mock('../../../../context/ExpiryThresholdContext', () => ({
   DEFAULT_EXPIRY_THRESHOLDS: { subscription_days: 30, bu_quota_days: 30, seat_days: 30 },
   useExpiryThresholds: () => ({
     thresholds: { subscription_days: 30, bu_quota_days: 30, seat_days: 30 },

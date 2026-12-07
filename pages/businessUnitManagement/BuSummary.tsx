@@ -1,9 +1,9 @@
-import { Card } from '../../components/ui/card';
-import { Skeleton } from '../../components/ui/skeleton';
-import { FetchErrorState } from '../../components/FetchErrorState';
-import { cn } from '../../lib/utils';
-import { useI18n } from '../../hooks/useI18n';
-import type { BuSummaryData } from '../../types';
+import { Card } from '../../../../components/ui/card';
+import { Skeleton } from '../../../../components/ui/skeleton';
+import { FetchErrorState } from '../../../../components/FetchErrorState';
+import { cn } from '../../../../lib/utils';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { BuSummaryData } from '../../../../types';
 
 /**
  * หนึ่งค่าในแถบสรุป — มี `color` เมื่อค่านั้นมีแถบสีของตัวเองในกราฟด้านบนเท่านั้น

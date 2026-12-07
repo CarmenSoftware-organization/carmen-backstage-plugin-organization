@@ -1,4 +1,4 @@
-import { getErrorCode } from '../../utils/errorParser';
+import { getErrorCode } from '../../../../utils/errorParser';
 
 export type CustomerErrorKind = 'ar_exists' | 'in_use' | 'linked_elsewhere';
 

@@ -2,24 +2,24 @@ import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Loader2, MoreHorizontal, Paperclip, X } from 'lucide-react';
 import { NoteFileIcon } from './NoteFileIcon';
-import { Button } from '../ui/button';
-import { Textarea } from '../ui/textarea';
-import { ConfirmDialog } from '../ui/confirm-dialog';
+import { Button } from '../../../../components/ui/button';
+import { Textarea } from '../../../../components/ui/textarea';
+import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '../ui/dropdown-menu';
-import { AuditMeta } from '../AuditMeta';
-import { useUnsavedChanges } from '../../hooks/useUnsavedChanges';
+} from '../../../../components/ui/dropdown-menu';
+import { AuditMeta } from '../../../../components/AuditMeta';
+import { useUnsavedChanges } from '../../../../hooks/useUnsavedChanges';
 import { openNoteFile } from './openNoteFile';
 import { NOTE_ACCEPT, NOTE_MAX_FILES, validatePickedFiles } from './attachmentRules';
-import { useI18n } from '../../hooks/useI18n';
-import { normalizeAudit } from '../../utils/audit';
-import { getErrorDetail } from '../../utils/errorParser';
-import { notifyVersionConflict } from '../../utils/docVersion';
-import type { Note } from '../../types';
+import { useI18n } from '../../../../hooks/useI18n';
+import { normalizeAudit } from '../../../../utils/audit';
+import { getErrorDetail } from '../../../../utils/errorParser';
+import { notifyVersionConflict } from '../../../../utils/docVersion';
+import type { Note } from '../../../../types';
 import type { NotesAdapter } from './types';
 
 interface NoteItemProps {

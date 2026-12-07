@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { initialFormData } from '../types';
-import type { SectionFieldProps } from '../types';
+import { initialFormData } from '../../../../../shared/tenancy/businessUnitEdit/types';
+import type { SectionFieldProps } from '../../../../../shared/tenancy/businessUnitEdit/types';
 
 // Mutable auth so a test can grant/revoke database_pool.read. `Can` (the REAL
 // component, not mocked here) reads this via useAuth() — mocking `Can` itself to
@@ -11,11 +11,11 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../../../context/AuthContext', () => ({
+vi.mock('../../../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 
-vi.mock('../../../services/databasePoolService', () => ({
+vi.mock('../../../../../services/databasePoolService', () => ({
   default: { getAll: vi.fn() },
 }));
 
@@ -23,7 +23,7 @@ const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn(), info: vi.fn(
 vi.mock('sonner', () => ({ toast }));
 
 import DatabaseConnectionSection from './DatabaseConnectionSection';
-import databasePoolService from '../../../services/databasePoolService';
+import databasePoolService from '../../../../../services/databasePoolService';
 
 type Props = SectionFieldProps & {
   onPoolChange: (field: 'database_pool_id' | 'db_schema', value: string) => void;

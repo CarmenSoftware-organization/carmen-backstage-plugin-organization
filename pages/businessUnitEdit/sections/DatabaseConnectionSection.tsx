@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { Input } from '../../../components/ui/input';
-import { Label } from '../../../components/ui/label';
-import { Button } from '../../../components/ui/button';
-import Can from '../../../components/Can';
+import { Input } from '../../../../../components/ui/input';
+import { Label } from '../../../../../components/ui/label';
+import { Button } from '../../../../../components/ui/button';
+import Can from '../../../../../components/Can';
 import { Loader2, Wand2 } from 'lucide-react';
-import databasePoolService from '../../../services/databasePoolService';
-import { generateSchemaName } from '../../../utils/databasePool';
-import { getErrorDetail } from '../../../utils/errorParser';
-import { fetchAllPages, type PagedResponse } from '../../../utils/fetchAllPages';
-import { CollapsibleSection, ReadOnlyText, selectClassName } from '../shared';
-import { useI18n } from '../../../hooks/useI18n';
-import type { DatabasePool } from '../../../types';
-import type { SectionFieldProps } from '../types';
+import databasePoolService from '../../../../../services/databasePoolService';
+import { generateSchemaName } from '../../../../../utils/databasePool';
+import { getErrorDetail } from '../../../../../utils/errorParser';
+import { fetchAllPages, type PagedResponse } from '../../../../../utils/fetchAllPages';
+import { CollapsibleSection, ReadOnlyText, selectClassName } from '../../../../../shared/tenancy/businessUnitEdit/shared';
+import { useI18n } from '../../../../../hooks/useI18n';
+import type { DatabasePool } from '../../../../../types';
+import type { SectionFieldProps } from '../../../../../shared/tenancy/businessUnitEdit/types';
 
 interface DatabaseConnectionSectionProps extends SectionFieldProps {
   onPoolChange: (field: 'database_pool_id' | 'db_schema', value: string) => void;

@@ -1,6 +1,6 @@
 import { toast } from 'sonner';
-import { getErrorDetail } from '../../utils/errorParser';
-import type { TFunction } from '../../i18n/types';
+import { getErrorDetail } from '../../../../utils/errorParser';
+import type { TFunction } from '../../../../i18n/types';
 import type { NotesAdapter } from './types';
 
 /**

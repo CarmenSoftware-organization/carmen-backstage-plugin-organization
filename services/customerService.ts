@@ -1,6 +1,6 @@
-import api from './api';
-import { buildQuery } from '../utils/buildQuery';
-import type { PaginateParams, CustomersResponse, CustomerWriteInput } from '../types';
+import api from '../../../services/api';
+import { buildQuery } from '../../../utils/buildQuery';
+import type { PaginateParams, CustomersResponse, CustomerWriteInput } from '../../../types';
 
 // ตรงกับ defaultSearchFields ฝั่ง backend (customer.service.ts)
 const defaultSearchFields = ['ar_number', 'company_name', 'tax_no'];

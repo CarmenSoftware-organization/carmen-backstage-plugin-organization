@@ -1,15 +1,15 @@
 import { useMemo, useState, type ReactElement } from 'react';
 import { Sprout, Loader2, RefreshCw, Play, ChevronDown, ChevronRight } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { ConfirmDialog } from './ui/confirm-dialog';
-import { Tooltip } from './ui/tooltip';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../../../components/ui/card';
+import { Button } from '../../../components/ui/button';
+import { Badge } from '../../../components/ui/badge';
+import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
+import { Tooltip } from '../../../components/ui/tooltip';
 import { toast } from 'sonner';
-import { handleSeedError } from '../utils/seedError';
-import tenantSeedService from '../services/tenantSeedService';
-import type { TenantSeedStatus, SeedProgressEvent } from '../types';
-import { useI18n } from '../hooks/useI18n';
+import { handleSeedError } from '../../../utils/seedError';
+import tenantSeedService from '../../../services/tenantSeedService';
+import type { TenantSeedStatus, SeedProgressEvent } from '../../../types';
+import { useI18n } from '../../../hooks/useI18n';
 
 interface TenantSeedCardProps {
   buId: string;

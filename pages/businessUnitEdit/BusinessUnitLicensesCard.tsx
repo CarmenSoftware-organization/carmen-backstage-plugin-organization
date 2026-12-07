@@ -1,16 +1,16 @@
 import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
-import { Card, CardContent } from '../../components/ui/card';
-import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
-import { licenseStatus, isExpiringSoon } from '../../utils/buLicense';
-import { daysLeft } from '../licenses/licenseDates';
-import { useI18n } from '../../hooks/useI18n';
-import { useExpiryThresholds } from '../../context/ExpiryThresholdContext';
-import type { BusinessUnitLicense, Subscription } from '../../types';
-import type { BusinessUnitSubscriptions } from './useBusinessUnitSubscriptions';
-import { LicenseTimeline, useCoverageWindow } from './LicenseTimeline';
-import { SubscriptionRows } from './SubscriptionRows';
+import { Card, CardContent } from '../../../../components/ui/card';
+import { Badge } from '../../../../components/ui/badge';
+import { Button } from '../../../../components/ui/button';
+import { licenseStatus, isExpiringSoon } from '../../../../utils/buLicense';
+import { daysLeft } from '../../../../shared/tenancy/licenses/licenseDates';
+import { useI18n } from '../../../../hooks/useI18n';
+import { useExpiryThresholds } from '../../../../context/ExpiryThresholdContext';
+import type { BusinessUnitLicense, Subscription } from '../../../../types';
+import type { BusinessUnitSubscriptions } from '../../../../shared/tenancy/businessUnitEdit/useBusinessUnitSubscriptions';
+import { LicenseTimeline, useCoverageWindow } from '../../../../shared/tenancy/businessUnitEdit/LicenseTimeline';
+import { SubscriptionRows } from '../../../../shared/tenancy/businessUnitEdit/SubscriptionRows';
 import { LicenseSectionHeader } from './LicenseSectionHeader';
 
 interface BusinessUnitLicensesCardProps {

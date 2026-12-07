@@ -1,11 +1,11 @@
-import api from './api';
+import api from '../../../services/api';
 import type {
   ApiListResponse,
   ClusterNote,
   ClusterNoteFile,
   ClusterNoteHistoryEntry,
   ClusterNotesResponse,
-} from '../types';
+} from '../../../types';
 
 const BASE = (clusterId: string) => `/api-system/clusters/${clusterId}/notes`;
 

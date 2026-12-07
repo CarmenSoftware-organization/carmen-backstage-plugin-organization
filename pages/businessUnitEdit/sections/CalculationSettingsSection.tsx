@@ -1,10 +1,10 @@
 import React from 'react';
-import { Badge } from '../../../components/ui/badge';
-import { CollapsibleSection, InlineField, type InlineOption } from '../shared';
-import { useI18n } from '../../../hooks/useI18n';
-import type { TFunction } from '../../../i18n/types';
-import type { SectionFieldProps, DefaultCurrency } from '../types';
-import type { TenantCurrency } from '../../../types';
+import { Badge } from '../../../../../components/ui/badge';
+import { CollapsibleSection, InlineField, type InlineOption } from '../../../../../shared/tenancy/businessUnitEdit/shared';
+import { useI18n } from '../../../../../hooks/useI18n';
+import type { TFunction } from '../../../../../i18n/types';
+import type { SectionFieldProps, DefaultCurrency } from '../../../../../shared/tenancy/businessUnitEdit/types';
+import type { TenantCurrency } from '../../../../../types';
 
 interface CalculationSettingsSectionProps extends SectionFieldProps {
   defaultCurrency: DefaultCurrency | null;

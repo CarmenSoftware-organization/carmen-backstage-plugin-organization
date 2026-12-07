@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CreditCard } from 'lucide-react';
-import { Badge } from '../../../components/ui/badge';
-import { Button } from '../../../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/card';
-import { EmptyState } from '../../../components/EmptyState';
-import Can from '../../../components/Can';
-import { useAuth } from '../../../context/AuthContext';
-import subscriptionService from '../../../services/subscriptionService';
-import { seatUtilization } from '../../../utils/capacity';
-import { devLog } from '../../../utils/errorParser';
-import type { Subscription } from '../../../types';
-import { useI18n } from '../../../hooks/useI18n';
+import { Badge } from '../../../../../components/ui/badge';
+import { Button } from '../../../../../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../../components/ui/card';
+import { EmptyState } from '../../../../../components/EmptyState';
+import Can from '../../../../../components/Can';
+import { useAuth } from '../../../../../context/AuthContext';
+import subscriptionService from '../../../../../services/subscriptionService';
+import { seatUtilization } from '../../../../../utils/capacity';
+import { devLog } from '../../../../../utils/errorParser';
+import type { Subscription } from '../../../../../types';
+import { useI18n } from '../../../../../hooks/useI18n';
 
 export interface SubscriptionCardProps {
   clusterId: string;

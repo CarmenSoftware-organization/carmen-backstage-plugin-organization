@@ -2,15 +2,15 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { Loader2, RotateCcw } from 'lucide-react';
 import { NoteFileIcon } from './NoteFileIcon';
-import { Button } from '../ui/button';
-import { Skeleton } from '../ui/skeleton';
-import { AuditMeta } from '../AuditMeta';
-import { useI18n } from '../../hooks/useI18n';
-import { normalizeAudit } from '../../utils/audit';
-import { getErrorDetail } from '../../utils/errorParser';
+import { Button } from '../../../../components/ui/button';
+import { Skeleton } from '../../../../components/ui/skeleton';
+import { AuditMeta } from '../../../../components/AuditMeta';
+import { useI18n } from '../../../../hooks/useI18n';
+import { normalizeAudit } from '../../../../utils/audit';
+import { getErrorDetail } from '../../../../utils/errorParser';
 import { useNotes } from './useNotes';
 import { openNoteFile } from './openNoteFile';
-import type { Note } from '../../types';
+import type { Note } from '../../../../types';
 import type { NotesAdapter } from './types';
 
 interface DeletedNotesListProps {

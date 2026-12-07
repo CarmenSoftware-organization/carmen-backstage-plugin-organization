@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { cn } from '../lib/utils';
+import { cn } from '../../../lib/utils';
 import { useCustomerSearch } from '../hooks/useCustomerSearch';
-import type { CustomerOption } from '../types';
-import { useI18n } from '../hooks/useI18n';
-import { useTypeahead } from './typeahead/useTypeahead';
-import { TypeaheadAnnouncer, TypeaheadStatus } from './typeahead/TypeaheadStatus';
+import type { CustomerOption } from '../../../types';
+import { useI18n } from '../../../hooks/useI18n';
+import { useTypeahead } from '../../../components/typeahead/useTypeahead';
+import { TypeaheadAnnouncer, TypeaheadStatus } from '../../../components/typeahead/TypeaheadStatus';
 
 interface CustomerPickerProps {
   value: CustomerOption | null;

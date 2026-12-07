@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { UsersSection } from './UsersSection';
-import type { ClusterUser } from '../../../types';
+import type { ClusterUser } from '../../../../../types';
 
 const users: ClusterUser[] = [
   { id: 'cu1', user_id: 'u1', email: 'jane@x.com', role: 'admin', is_active: true, userInfo: { firstname: 'Jane', lastname: 'Doe' } },

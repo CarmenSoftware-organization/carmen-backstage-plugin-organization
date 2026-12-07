@@ -1,4 +1,4 @@
-import type { TKey } from '../i18n/types';
+import type { TKey } from '../../../i18n/types';
 
 /**
  * กลุ่มชนิดไฟล์แนบ comment ที่เลือกเปิดให้ BU ได้ — ต้องตรงกับ backend

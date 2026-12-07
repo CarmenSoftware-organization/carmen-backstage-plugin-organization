@@ -4,10 +4,10 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom';
 
-vi.mock('../components/Layout', () => ({
+vi.mock('../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
-// Note: no vi.mock('../components/Can') here — BusinessUnitEdit.tsx never imports
+// Note: no vi.mock('../../../components/Can') here — BusinessUnitEdit.tsx never imports
 // `Can` (gating goes through `canEdit` props instead), so mocking it would be a
 // landmine that silently hollows out this file's permission tests the moment
 // someone adds a `<Can>` to this page. See Fix 5 in the final-review round.
@@ -16,7 +16,7 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../context/AuthContext', () => ({
+vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 // Heavy child cards → trivial stubs (their internals are out of scope here).
@@ -29,42 +29,42 @@ vi.mock('./businessUnitEdit/BusinessUnitBrandingCard', () => ({
     <div data-testid="branding-card" data-editing={String(editing)}>branding-card</div>
   ),
 }));
-vi.mock('./businessUnitEdit/BusinessUnitUsersCard', () => ({
+vi.mock('../../../shared/tenancy/businessUnitEdit/BusinessUnitUsersCard', () => ({
   default: ({ canEdit }: { canEdit?: boolean }) => (
     <div data-testid="users-card" data-can-edit={String(canEdit)}>users-card</div>
   ),
 }));
-vi.mock('./businessUnitEdit/useBusinessUnitUsers', () => ({
+vi.mock('../../../shared/tenancy/businessUnitEdit/useBusinessUnitUsers', () => ({
   useBusinessUnitUsers: () => ({ buUsers: [], setBuUsers: vi.fn(), rawClusterUsersResponse: null }),
 }));
 
-vi.mock('../services/clusterService', () => ({
+vi.mock('../../../services/clusterService', () => ({
   default: { getById: vi.fn(), getAll: vi.fn() },
 }));
-vi.mock('../services/businessUnitService', () => ({
+vi.mock('../../../services/businessUnitService', () => ({
   default: {
     getById: vi.fn(), getAll: vi.fn(), create: vi.fn(), update: vi.fn(),
     uploadLogo: vi.fn(), uploadAvatar: vi.fn(),
   },
 }));
-vi.mock('../services/databasePoolService', () => ({
+vi.mock('../../../services/databasePoolService', () => ({
   default: { getAll: vi.fn() },
 }));
-vi.mock('../services/currencyService', () => ({
+vi.mock('../../../services/currencyService', () => ({
   default: { getForBu: vi.fn().mockResolvedValue([]) },
 }));
-vi.mock('../services/api', () => ({
+vi.mock('../../../services/api', () => ({
   default: { get: vi.fn(), post: vi.fn(), put: vi.fn(), delete: vi.fn() },
 }));
 
 import BusinessUnitEdit from './BusinessUnitEdit';
-import businessUnitService from '../services/businessUnitService';
-import clusterService from '../services/clusterService';
-import databasePoolService from '../services/databasePoolService';
+import businessUnitService from '../../../services/businessUnitService';
+import clusterService from '../../../services/clusterService';
+import databasePoolService from '../../../services/databasePoolService';
 
 // หน้าเหล่านี้อ่าน feature flag `license_ai_credit` — เทสต์ไม่ได้ห่อ FeatureFlagProvider จึงตัดที่ hook
 // และให้ทุก flag เป็น active เพื่อให้พฤติกรรมเดิมถูกทดสอบเหมือนก่อนมี flag
-vi.mock('../hooks/useFeature', () => ({ useFeature: () => 'active' }));
+vi.mock('../../../hooks/useFeature', () => ({ useFeature: () => 'active' }));
 
 /**
  * เกณฑ์ "ใกล้หมดอายุ" ย้ายจาก constant ไปเป็นค่าตั้งใน Backstage Config คอมโพเนนต์จึงอ่านผ่าน
@@ -72,7 +72,7 @@ vi.mock('../hooks/useFeature', () => ({ useFeature: () => 'active' }));
  * จึงยังยืนยันพฤติกรรมเดียวกับก่อนเปลี่ยน
  * Mocked with 30, the former constant, so every assertion here still tests the same behaviour.
  */
-vi.mock('../context/ExpiryThresholdContext', () => ({
+vi.mock('../../../context/ExpiryThresholdContext', () => ({
   DEFAULT_EXPIRY_THRESHOLDS: { subscription_days: 30, bu_quota_days: 30, seat_days: 30 },
   useExpiryThresholds: () => ({
     thresholds: { subscription_days: 30, bu_quota_days: 30, seat_days: 30 },

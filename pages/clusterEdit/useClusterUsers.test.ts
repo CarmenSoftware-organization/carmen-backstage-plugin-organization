@@ -2,13 +2,13 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
-vi.mock('../../services/api', () => ({
+vi.mock('../../../../services/api', () => ({
   default: { get: vi.fn(), post: vi.fn(), put: vi.fn(), delete: vi.fn() },
 }));
-vi.mock('../../services/userService', () => ({ default: { getAll: vi.fn() } }));
+vi.mock('../../../../services/userService', () => ({ default: { getAll: vi.fn() } }));
 
 import { useClusterUsers } from './useClusterUsers';
-import api from '../../services/api';
+import api from '../../../../services/api';
 import { toast } from 'sonner';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;

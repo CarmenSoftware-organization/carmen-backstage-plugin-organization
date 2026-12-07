@@ -1,4 +1,4 @@
-import { TabStrip, type TabStripItem } from '../../components/TabStrip';
+import { TabStrip, type TabStripItem } from '../../../../components/TabStrip';
 
 export type BuTabId = 'general' | 'location' | 'formats' | 'technical' | 'users' | 'licenses' | 'notes';
 

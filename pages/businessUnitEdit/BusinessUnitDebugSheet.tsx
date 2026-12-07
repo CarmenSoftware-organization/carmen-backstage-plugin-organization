@@ -1,5 +1,5 @@
 import React from 'react';
-import { DevDebugSheet } from '../../components/ui/dev-debug-sheet';
+import { DevDebugSheet } from '../../../../components/ui/dev-debug-sheet';
 
 interface BusinessUnitDebugSheetProps {
   rawResponse: unknown;

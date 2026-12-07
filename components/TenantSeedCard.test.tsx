@@ -2,10 +2,10 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TenantSeedCard } from './TenantSeedCard';
-import tenantSeedService from '../services/tenantSeedService';
-import type { SeedProgressEvent } from '../types';
+import tenantSeedService from '../../../services/tenantSeedService';
+import type { SeedProgressEvent } from '../../../types';
 
-vi.mock('../services/tenantSeedService', () => ({
+vi.mock('../../../services/tenantSeedService', () => ({
   default: { getStatus: vi.fn(), deployStream: vi.fn() },
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), info: vi.fn(), error: vi.fn(), warning: vi.fn() } }));
