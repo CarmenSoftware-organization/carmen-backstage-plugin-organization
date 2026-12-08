@@ -47,11 +47,13 @@ vi.mock('../../../services/api', () => ({
 }));
 
 import ClusterEdit from './ClusterEdit';
-import clusterService from '../../../services/clusterService';
-import businessUnitService from '../../../services/businessUnitService';
-import userService from '../../../services/userService';
-import api from '../../../services/api';
-import { PERPETUAL_END_DATE } from '../../../utils/clusterLicense';
+import {
+  clusterService,
+  businessUnitService,
+  userService,
+  api,
+} from '@carmen/backstage-plugin-sdk/api';
+import { PERPETUAL_END_DATE } from '@carmen/backstage-plugin-sdk/utils';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

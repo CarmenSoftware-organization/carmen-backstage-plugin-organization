@@ -1,48 +1,62 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
+import {
+  useGlobalShortcuts,
+  Layout,
+  PageHeader,
+  Button,
+  Badge,
+  Card,
+  CardContent,
+  CardHeader,
+  Label,
+  DataTable,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetTrigger,
+  SearchInput,
+  ConfirmDialog,
+  ListEmptyState,
+  TableSkeleton,
+  DevDebugSheet,
+  Can,
+  ActivityTrailSheet,
+  useRowActivityTrail,
+  AUDIT_RECORDING_STARTED_ON_PHASE_2,
+  BrandMark,
+  BulkDeleteDialog,
+  type BulkDeletePlan,
+  BulkSelectionBar,
+  usePageSelection,
+  summarizeBulkDelete,
+  auditColumns,
+  AuditMeta,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useHandoffParam, useAuth, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { clusterService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  getErrorDetail,
+  devLog,
+  generateCSV,
+  downloadCSV,
+  isPerpetual,
+  cn,
+  normalizeAudit,
+  auditCsvFields,
+  readStoredPerpage,
+} from '@carmen/backstage-plugin-sdk/utils';
+import { FleetCapacity, CapacityMeter } from '@carmen/backstage-plugin-sdk/tenancy';
+import type { FleetSummary, Cluster, PaginateParams } from '@carmen/backstage-plugin-sdk/types';
 import { useNavigate, Link } from 'react-router-dom';
-import { useHandoffParam } from '../../../hooks/useHandoffParam';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
-import clusterService from '../../../services/clusterService';
-import { getErrorDetail, devLog } from '../../../utils/errorParser';
-import { Button } from '../../../components/ui/button';
-import { Badge } from '../../../components/ui/badge';
-import { Card, CardContent, CardHeader } from '../../../components/ui/card';
-import { Label } from '../../../components/ui/label';
-import { DataTable } from '../../../components/ui/data-table';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../../components/ui/dropdown-menu';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '../../../components/ui/sheet';
 import { Plus, Pencil, Trash2, MoreHorizontal, Filter, X, Network, Download, History } from 'lucide-react';
 import { toast } from 'sonner';
-import { SearchInput } from '../../../components/SearchInput';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
-import { ListEmptyState } from '../../../components/ListEmptyState';
-import { generateCSV, downloadCSV } from '../../../utils/csvExport';
-import { TableSkeleton } from '../../../components/TableSkeleton';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import Can from '../../../components/Can';
-import { ActivityTrailSheet } from '../../../components/activityTrail/ActivityTrailSheet';
-import { useRowActivityTrail } from '../../../components/activityTrail/useRowActivityTrail';
-import { AUDIT_RECORDING_STARTED_ON_PHASE_2 } from '../../../components/activityTrail/constants';
-import { BrandMark } from '../../../components/BrandMark';
-import { useAuth } from '../../../context/AuthContext';
-import { BulkDeleteDialog, type BulkDeletePlan } from '../../../components/bulkDelete/BulkDeleteDialog';
-import { BulkSelectionBar } from '../../../components/bulkDelete/BulkSelectionBar';
-import { usePageSelection } from '../../../components/bulkDelete/usePageSelection';
-import { summarizeBulkDelete } from '../../../components/bulkDelete/summarizeBulkDelete';
-import { FleetCapacity } from '../../../shared/tenancy/clusterManagement/FleetCapacity';
-import { CapacityMeter } from '../../../shared/tenancy/clusterManagement/CapacityMeter';
-import { isPerpetual } from '../../../utils/clusterLicense';
-import { auditColumns } from '../../../components/auditColumns';
-import { useI18n } from '../../../hooks/useI18n';
-import { cn } from '../../../lib/utils';
-import { AuditMeta } from '../../../components/AuditMeta';
-import { normalizeAudit, auditCsvFields } from '../../../utils/audit';
-import type { FleetSummary } from '../../../types';
-import type { Cluster, PaginateParams } from '../../../types';
 import type { ColumnDef } from '@tanstack/react-table';
-import { readStoredPerpage } from '../../../utils/pageRange';
 
 const getStoredJSON = <T,>(key: string, fallback: T): T => {
   try {

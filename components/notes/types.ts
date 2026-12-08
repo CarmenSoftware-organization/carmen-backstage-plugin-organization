@@ -4,7 +4,7 @@ import type {
   NoteFile,
   NoteHistoryEntry,
   NotesResponse,
-} from "../../../../types";
+} from '@carmen/backstage-plugin-sdk/types';
 
 /**
  * สัญญาของ service โน้ตต่อ owner (cluster / business unit) — รูปเดียวกับ `clusterNoteService`

@@ -1,10 +1,7 @@
 import { Loader2, Save } from 'lucide-react';
-import { Button } from '../../../../components/ui/button';
-import { Card } from '../../../../components/ui/card';
-import { Input } from '../../../../components/ui/input';
-import { Label } from '../../../../components/ui/label';
-import { useI18n } from '../../../../hooks/useI18n';
-import type { ClusterFormData } from '../../../../shared/tenancy/clusterManagement/ClusterIdentityFields';
+import { Button, Card, Input, Label } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import type { ClusterFormData } from '@carmen/backstage-plugin-sdk/tenancy';
 
 export interface ClusterCreateFormProps {
   formData: ClusterFormData;

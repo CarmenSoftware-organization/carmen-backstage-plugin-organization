@@ -2,20 +2,22 @@ import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Link2, Loader2, Unlink } from 'lucide-react';
 import { toast } from 'sonner';
-import { Card, CardContent, CardHeader } from '../../../../components/ui/card';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import { Label } from '../../../../components/ui/label';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
-import Can from '../../../../components/Can';
-import { BusinessUnitPicker } from '../../../../components/BusinessUnitPicker';
-import type { BusinessUnitOption } from '../../../../hooks/useBusinessUnitSearch';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  Badge,
+  Button,
+  Label,
+  ConfirmDialog,
+  Can,
+  BusinessUnitPicker,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { type BusinessUnitOption, useI18n, useAuth } from '@carmen/backstage-plugin-sdk/hooks';
+import { devLog, parseApiError, isNotFoundError } from '@carmen/backstage-plugin-sdk/utils';
+import type { CustomerBusinessUnit } from '@carmen/backstage-plugin-sdk/types';
 import customerService from '../../services/customerService';
-import { devLog, parseApiError, isNotFoundError } from '../../../../utils/errorParser';
-import { useI18n } from '../../../../hooks/useI18n';
-import { useAuth } from '../../../../context/AuthContext';
 import { customerErrorKind, linkedElsewhereCustomer } from './customerErrors';
-import type { CustomerBusinessUnit } from '../../../../types';
 
 interface Props {
   customerId: string;

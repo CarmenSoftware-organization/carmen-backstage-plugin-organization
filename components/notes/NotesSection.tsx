@@ -1,19 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Loader2, StickyNote } from 'lucide-react';
-import { Button } from '../../../../components/ui/button';
-import { Skeleton } from '../../../../components/ui/skeleton';
-import { EmptyState } from '../../../../components/EmptyState';
-import { useAuth } from '../../../../context/AuthContext';
-import { useI18n } from '../../../../hooks/useI18n';
+import { Button, Skeleton, EmptyState } from '@carmen/backstage-plugin-sdk/ui';
+import { useAuth, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type { Note } from '@carmen/backstage-plugin-sdk/types';
 import { NoteComposer } from './NoteComposer';
 import { NoteItem } from './NoteItem';
 import { NoteFilesPanel } from './NoteFilesPanel';
 import { DeletedNotesList } from './DeletedNotesList';
 import { NoteHistorySheet } from './NoteHistorySheet';
 import { useNotes } from './useNotes';
-import { cn } from '../../../../lib/utils';
-import type { Note } from '../../../../types';
-import type { TKey } from '../../../../i18n/types';
 import type { NotesAdapter, NotesPermissionKeys } from './types';
 
 interface NotesSectionProps {

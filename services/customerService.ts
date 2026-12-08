@@ -1,6 +1,10 @@
-import api from '../../../services/api';
-import { buildQuery } from '../../../utils/buildQuery';
-import type { PaginateParams, CustomersResponse, CustomerWriteInput } from '../../../types';
+import { api } from '@carmen/backstage-plugin-sdk/api';
+import { buildQuery } from '@carmen/backstage-plugin-sdk/utils';
+import type {
+  PaginateParams,
+  CustomersResponse,
+  CustomerWriteInput,
+} from '@carmen/backstage-plugin-sdk/types';
 
 // ตรงกับ defaultSearchFields ฝั่ง backend (customer.service.ts)
 const defaultSearchFields = ['ar_number', 'company_name', 'tax_no'];

@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import api from '../../../../services/api';
-import userService from '../../../../services/userService';
-import { getErrorDetail } from '../../../../utils/errorParser';
-import { useI18n } from '../../../../hooks/useI18n';
-import type { ClusterUser } from '../../../../types';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { api, userService } from '@carmen/backstage-plugin-sdk/api';
+import { getErrorDetail } from '@carmen/backstage-plugin-sdk/utils';
+import type { ClusterUser } from '@carmen/backstage-plugin-sdk/types';
 
 export interface SearchUser {
   id: string;

@@ -10,7 +10,7 @@ vi.mock('sonner', () => ({
 }));
 
 import TenantMigrationCard from './TenantMigrationCard';
-import tenantMigrationService from '../../../services/tenantMigrationService';
+import { tenantMigrationService } from '@carmen/backstage-plugin-sdk/api';
 
 const PENDING = [
   '20260318094751_add_product_name_sku_localname',

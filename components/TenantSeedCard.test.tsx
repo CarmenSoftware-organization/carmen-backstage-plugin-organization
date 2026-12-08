@@ -2,8 +2,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TenantSeedCard } from './TenantSeedCard';
-import tenantSeedService from '../../../services/tenantSeedService';
-import type { SeedProgressEvent } from '../../../types';
+import { tenantSeedService } from '@carmen/backstage-plugin-sdk/api';
+import type { SeedProgressEvent } from '@carmen/backstage-plugin-sdk/types';
 
 vi.mock('../../../services/tenantSeedService', () => ({
   default: { getStatus: vi.fn(), deployStream: vi.fn() },

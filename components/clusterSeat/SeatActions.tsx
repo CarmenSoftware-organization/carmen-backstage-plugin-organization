@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
-import { Button } from '../../../../components/ui/button';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
-import { useI18n } from '../../../../hooks/useI18n';
-import { seatUserLabel, useSeatActions } from '../../../../components/clusterSeat/useSeatActions';
-import type { ClusterUser } from '../../../../types';
+import {
+  Button,
+  ConfirmDialog,
+  seatUserLabel,
+  useSeatActions,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import type { ClusterUser } from '@carmen/backstage-plugin-sdk/types';
 
 interface SeatActionsProps {
   user: ClusterUser;

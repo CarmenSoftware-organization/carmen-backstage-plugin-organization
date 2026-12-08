@@ -1,7 +1,13 @@
 import React from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../../components/ui/card';
-import { BrandingImageUpload } from '../../../../components/BrandingImageUpload';
-import { useI18n } from '../../../../hooks/useI18n';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  BrandingImageUpload,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
 
 interface BusinessUnitBrandingCardProps {
   logoUrl: string;

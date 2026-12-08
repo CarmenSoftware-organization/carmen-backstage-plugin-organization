@@ -1,11 +1,11 @@
-import api from '../../../services/api';
+import { api } from '@carmen/backstage-plugin-sdk/api';
 import type {
   ApiListResponse,
   Note,
   NoteFile,
   NoteHistoryEntry,
   NotesResponse,
-} from '../../../types';
+} from '@carmen/backstage-plugin-sdk/types';
 
 const BASE = (businessUnitId: string) => `/api-system/business-units/${businessUnitId}/notes`;
 

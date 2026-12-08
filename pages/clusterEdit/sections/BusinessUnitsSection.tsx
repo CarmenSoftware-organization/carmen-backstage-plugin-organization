@@ -1,25 +1,30 @@
 import { useMemo, useState } from 'react';
 import { RefreshCw, Pencil } from 'lucide-react';
-import { Badge } from '../../../../../components/ui/badge';
-import { Button } from '../../../../../components/ui/button';
 import {
+  Badge,
+  Button,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-} from '../../../../../components/ui/table';
-import Can from '../../../../../components/Can';
-import { AuditMeta } from '../../../../../components/AuditMeta';
-import { SortableTableHead } from '../../../../../components/SortableTableHead';
+  Can,
+  AuditMeta,
+  SortableTableHead,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  cycleSort,
+  sortRows,
+  type SortState,
+  HIT_SLOP_44,
+  rankBusinessUnits,
+  countOverLimit,
+  latestActor,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { BusinessUnit } from '@carmen/backstage-plugin-sdk/types';
 import { TableToolbar } from '../TableToolbar';
-import { cycleSort, sortRows, type SortState } from '../../../../../utils/tableSort';
-import { HIT_SLOP_44 } from '../../../../../lib/hitSlop';
-import { rankBusinessUnits, countOverLimit } from '../../../../../utils/businessUnitRank';
-import { latestActor } from '../../../../../utils/audit';
-import type { BusinessUnit } from '../../../../../types';
-import { useI18n } from '../../../../../hooks/useI18n';
 
 export interface BusinessUnitsSectionProps {
   clusterId: string;

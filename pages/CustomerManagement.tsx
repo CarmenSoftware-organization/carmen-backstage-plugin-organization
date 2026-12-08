@@ -1,31 +1,49 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
+import {
+  useGlobalShortcuts,
+  Layout,
+  PageHeader,
+  Button,
+  Badge,
+  Card,
+  CardContent,
+  CardHeader,
+  DataTable,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  SearchInput,
+  ConfirmDialog,
+  ListEmptyState,
+  TableSkeleton,
+  DevDebugSheet,
+  Can,
+  auditColumns,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  getErrorDetail,
+  devLog,
+  parseApiError,
+  generateCSV,
+  downloadCSV,
+  normalizeAudit,
+  auditCsvFields,
+  readStoredPerpage,
+} from '@carmen/backstage-plugin-sdk/utils';
+import { LicenseSummaryBand, type SummaryBandItem } from '@carmen/backstage-plugin-sdk/tenancy';
+import type {
+  Customer,
+  CustomerSummary,
+  CustomerStatus,
+  PaginateParams,
+} from '@carmen/backstage-plugin-sdk/types';
 import { useNavigate, Link } from 'react-router-dom';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
 import customerService from '../services/customerService';
-import { getErrorDetail, devLog, parseApiError } from '../../../utils/errorParser';
-import { Button } from '../../../components/ui/button';
-import { Badge } from '../../../components/ui/badge';
-import { Card, CardContent, CardHeader } from '../../../components/ui/card';
-import { DataTable } from '../../../components/ui/data-table';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../../components/ui/dropdown-menu';
 import { Plus, Pencil, Trash2, MoreHorizontal, Receipt, Download } from 'lucide-react';
 import { toast } from 'sonner';
-import { SearchInput } from '../../../components/SearchInput';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
-import { ListEmptyState } from '../../../components/ListEmptyState';
-import { generateCSV, downloadCSV } from '../../../utils/csvExport';
-import { TableSkeleton } from '../../../components/TableSkeleton';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import Can from '../../../components/Can';
-import { auditColumns } from '../../../components/auditColumns';
-import { useI18n } from '../../../hooks/useI18n';
-import { normalizeAudit, auditCsvFields } from '../../../utils/audit';
-import { LicenseSummaryBand, type SummaryBandItem } from '../../../shared/tenancy/licenses/LicenseSummaryBand';
 import { customerErrorKind } from './customerEdit/customerErrors';
-import { readStoredPerpage } from '../../../utils/pageRange';
-import type { Customer, CustomerSummary, CustomerStatus, PaginateParams } from '../../../types';
 import type { ColumnDef } from '@tanstack/react-table';
 
 type StatusFilter = CustomerStatus | 'all';

@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { Building2, Users, type LucideIcon } from 'lucide-react';
-import { BackLink } from '../../../../components/BackLink';
-import { Card } from '../../../../components/ui/card';
-import { AuditMeta } from '../../../../components/AuditMeta';
-import { BrandingImageUpload } from '../../../../components/BrandingImageUpload';
-import { StatusToggle } from '../../../../components/StatusToggle';
-import { TabStrip } from '../../../../components/TabStrip';
-import { AllocationTicks } from '../../../../shared/tenancy/clusterAdmin/AllocationTicks';
-import { HeroName } from '../../../../shared/tenancy/businessUnitEdit/HeroName';
-import { seatUtilization } from '../../../../utils/capacity';
+import {
+  BackLink,
+  Card,
+  AuditMeta,
+  BrandingImageUpload,
+  StatusToggle,
+  TabStrip,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { seatUtilization, type NormalizedAudit, cn } from '@carmen/backstage-plugin-sdk/utils';
+import {
+  AllocationTicks,
+  HeroName,
+  type ClusterFormData,
+} from '@carmen/backstage-plugin-sdk/tenancy';
 import { PlateField } from './PlateField';
 import type { ClusterTab, ClusterTabId } from './clusterTabs';
-import type { ClusterFormData } from '../../../../shared/tenancy/clusterManagement/ClusterIdentityFields';
-import type { NormalizedAudit } from '../../../../utils/audit';
-import { useI18n } from '../../../../hooks/useI18n';
-import { cn } from '../../../../lib/utils';
 
 interface LicenceRailProps {
   icon: LucideIcon;

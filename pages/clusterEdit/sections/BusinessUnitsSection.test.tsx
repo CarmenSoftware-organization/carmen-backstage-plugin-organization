@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 vi.mock('../../../../../context/AuthContext', () => ({ useAuth: () => ({ hasPermission: () => true }) }));
 
 import { BusinessUnitsSection } from './BusinessUnitsSection';
-import type { BusinessUnit } from '../../../../../types';
+import type { BusinessUnit } from '@carmen/backstage-plugin-sdk/types';
 
 const bus: BusinessUnit[] = [
   { id: 'b1', cluster_id: 'c1', code: 'HQ', name: 'Head Office', is_active: true },

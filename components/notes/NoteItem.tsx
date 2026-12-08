@@ -2,24 +2,25 @@ import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Loader2, MoreHorizontal, Paperclip, X } from 'lucide-react';
 import { NoteFileIcon } from './NoteFileIcon';
-import { Button } from '../../../../components/ui/button';
-import { Textarea } from '../../../../components/ui/textarea';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
 import {
+  Button,
+  Textarea,
+  ConfirmDialog,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '../../../../components/ui/dropdown-menu';
-import { AuditMeta } from '../../../../components/AuditMeta';
-import { useUnsavedChanges } from '../../../../hooks/useUnsavedChanges';
+  AuditMeta,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useUnsavedChanges, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  normalizeAudit,
+  getErrorDetail,
+  notifyVersionConflict,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { Note } from '@carmen/backstage-plugin-sdk/types';
 import { openNoteFile } from './openNoteFile';
 import { NOTE_ACCEPT, NOTE_MAX_FILES, validatePickedFiles } from './attachmentRules';
-import { useI18n } from '../../../../hooks/useI18n';
-import { normalizeAudit } from '../../../../utils/audit';
-import { getErrorDetail } from '../../../../utils/errorParser';
-import { notifyVersionConflict } from '../../../../utils/docVersion';
-import type { Note } from '../../../../types';
 import type { NotesAdapter } from './types';
 
 interface NoteItemProps {

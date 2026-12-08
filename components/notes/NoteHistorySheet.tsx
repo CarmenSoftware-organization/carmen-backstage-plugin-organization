@@ -1,20 +1,33 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, History, Loader2 } from 'lucide-react';
 import { NoteFileIcon } from './NoteFileIcon';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '../../../../components/ui/sheet';
-import { Button } from '../../../../components/ui/button';
-import { Skeleton } from '../../../../components/ui/skeleton';
-import { EmptyState } from '../../../../components/EmptyState';
-import { AuditMeta } from '../../../../components/AuditMeta';
-import { ActivityDiffView, visibleFieldChanges } from '../../../../components/activityTrail/ActivityDiffView';
-import { useI18n } from '../../../../hooks/useI18n';
-import { cn } from '../../../../lib/utils';
-import { normalizeAudit } from '../../../../utils/audit';
-import type { AuditActor } from '../../../../utils/audit';
-import { getErrorDetail } from '../../../../utils/errorParser';
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  Button,
+  Skeleton,
+  EmptyState,
+  AuditMeta,
+  ActivityDiffView,
+  visibleFieldChanges,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  cn,
+  normalizeAudit,
+  type AuditActor,
+  getErrorDetail,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type {
+  ActivityDiff,
+  NoteHistoryEntry,
+  NoteSnapshotAttachment,
+} from '@carmen/backstage-plugin-sdk/types';
 import { openNoteFile } from './openNoteFile';
-import type { TKey } from '../../../../i18n/types';
-import type { ActivityDiff, NoteHistoryEntry, NoteSnapshotAttachment } from '../../../../types';
 import type { NotesAdapter } from './types';
 
 const PER_PAGE = 20;

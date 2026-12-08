@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { useDebouncedValue } from '../../../hooks/useDebouncedValue';
+import { useDebouncedValue } from '@carmen/backstage-plugin-sdk/hooks';
+import { parseApiError } from '@carmen/backstage-plugin-sdk/utils';
+import type { Customer, CustomerOption } from '@carmen/backstage-plugin-sdk/types';
 import customerService from '../services/customerService';
-import { parseApiError } from '../../../utils/errorParser';
-import type { Customer, CustomerOption } from '../../../types';
 
 const DEBOUNCE_MS = 400;
 const PAGE_SIZE = 20;

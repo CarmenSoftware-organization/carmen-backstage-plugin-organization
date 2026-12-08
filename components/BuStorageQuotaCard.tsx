@@ -2,23 +2,26 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronRight, Eraser, FilePlus2, Loader2, RefreshCw, Save } from 'lucide-react';
 import { toast } from 'sonner';
-import { Card, CardContent } from '../../../components/ui/card';
-import { Badge } from '../../../components/ui/badge';
-import { Button } from '../../../components/ui/button';
-import { Input } from '../../../components/ui/input';
-import { Label } from '../../../components/ui/label';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
-import { useI18n } from '../../../hooks/useI18n';
-import { useAuth } from '../../../context/AuthContext';
-import Can from '../../../components/Can';
-import storageQuotaService from '../../../services/storageQuotaService';
-import { getErrorDetail } from '../../../utils/errorParser';
-import { formatBytes } from '../../../utils/storageQuota';
-import type { BuStorageQuotaView, StorageQuotaPatch, StorageReclaimJob } from '../../../types';
-import { StorageMeter } from '../../../shared/tenancy/clusterAdmin/businessUnitForm/StorageMeter';
+import {
+  Card,
+  CardContent,
+  Badge,
+  Button,
+  Input,
+  Label,
+  ConfirmDialog,
+  Can,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useAuth, useDbQuotaOn } from '@carmen/backstage-plugin-sdk/hooks';
+import { storageQuotaService } from '@carmen/backstage-plugin-sdk/api';
+import { getErrorDetail, formatBytes, relativeTime } from '@carmen/backstage-plugin-sdk/utils';
+import { StorageMeter } from '@carmen/backstage-plugin-sdk/tenancy';
+import type {
+  BuStorageQuotaView,
+  StorageQuotaPatch,
+  StorageReclaimJob,
+} from '@carmen/backstage-plugin-sdk/types';
 import { LicenseSectionHeader } from '../pages/businessUnitEdit/LicenseSectionHeader';
-import { relativeTime } from '../../../utils/relativeTime';
-import { useDbQuotaOn } from '../../../hooks/useDbQuotaOn';
 
 interface BuStorageQuotaCardProps {
   buId: string;

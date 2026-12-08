@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { initialFormData } from '../../../../shared/tenancy/businessUnitEdit/types';
-import type { BusinessUnitFormData } from '../../../../shared/tenancy/businessUnitEdit/types';
+import { databasePoolService } from '@carmen/backstage-plugin-sdk/api';
+import { initialFormData, type BusinessUnitFormData } from '@carmen/backstage-plugin-sdk/tenancy';
 
 // Mutable auth so `<Can>` (the REAL component, rendered inside DatabaseConnectionSection —
 // never mocked here) has an AuthContext to read via useAuth(). Without this, mounting the
@@ -22,7 +22,6 @@ vi.mock('../../../../services/databasePoolService', () => ({
 
 import BusinessUnitDocument from './BusinessUnitDocument';
 import { tabForField, type BuTab, type BuTabId } from './BusinessUnitTabs';
-import databasePoolService from '../../../../services/databasePoolService';
 
 beforeEach(() => {
   vi.mocked(databasePoolService.getAll).mockResolvedValue({ data: [] });

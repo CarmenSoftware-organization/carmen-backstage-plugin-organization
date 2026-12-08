@@ -1,11 +1,11 @@
-import api from '../../../services/api';
+import { api } from '@carmen/backstage-plugin-sdk/api';
 import type {
   ApiListResponse,
   ClusterNote,
   ClusterNoteFile,
   ClusterNoteHistoryEntry,
   ClusterNotesResponse,
-} from '../../../types';
+} from '@carmen/backstage-plugin-sdk/types';
 
 const BASE = (clusterId: string) => `/api-system/clusters/${clusterId}/notes`;
 

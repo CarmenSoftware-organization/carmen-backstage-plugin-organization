@@ -1,31 +1,43 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
+import {
+  useGlobalShortcuts,
+  Layout,
+  PageHeader,
+  Button,
+  Input,
+  Label,
+  Badge,
+  Textarea,
+  Card,
+  CardContent,
+  CardHeader,
+  DevDebugSheet,
+  EmptyState,
+  Skeleton,
+  Can,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useUnsavedChanges, useAuth, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  parseApiError,
+  isNotFoundError,
+  devLog,
+  getDocVersion,
+  isVersionConflict,
+  notifyVersionConflict,
+  normalizeAudit,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type {
+  CustomerBusinessUnit,
+  CustomerStatus,
+  CustomerWriteInput,
+} from '@carmen/backstage-plugin-sdk/types';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
 import customerService from '../services/customerService';
-import { Button } from '../../../components/ui/button';
-import { Input } from '../../../components/ui/input';
-import { Label } from '../../../components/ui/label';
-import { Badge } from '../../../components/ui/badge';
-import { Textarea } from '../../../components/ui/textarea';
-import { Card, CardContent, CardHeader } from '../../../components/ui/card';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import { EmptyState } from '../../../components/EmptyState';
-import { Skeleton } from '../../../components/ui/skeleton';
-import Can from '../../../components/Can';
 import { Save, Pencil, X, Loader2, SearchX } from 'lucide-react';
 import { toast } from 'sonner';
-import { parseApiError, isNotFoundError, devLog } from '../../../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../utils/docVersion';
-import { normalizeAudit } from '../../../utils/audit';
-import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
-import { useAuth } from '../../../context/AuthContext';
-import { useI18n } from '../../../hooks/useI18n';
 import CustomerBusinessUnitsCard from './customerEdit/CustomerBusinessUnitsCard';
 import CustomerLicensesCard from './customerEdit/CustomerLicensesCard';
 import { customerErrorKind } from './customerEdit/customerErrors';
-import type { CustomerBusinessUnit, CustomerStatus, CustomerWriteInput } from '../../../types';
 
 /** key ที่ฟอร์มรู้จักใน `billing_address` — key อื่นที่ backend/ระบบอื่นเก็บไว้ถูกคงไว้ตอนบันทึก */
 const ADDRESS_KEYS = ['line1', 'line2', 'city', 'province', 'postal_code', 'country'] as const;

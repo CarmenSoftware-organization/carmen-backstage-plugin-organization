@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { cn } from '../../../lib/utils';
+import { useTypeahead, TypeaheadAnnouncer, TypeaheadStatus } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import type { CustomerOption } from '@carmen/backstage-plugin-sdk/types';
 import { useCustomerSearch } from '../hooks/useCustomerSearch';
-import type { CustomerOption } from '../../../types';
-import { useI18n } from '../../../hooks/useI18n';
-import { useTypeahead } from '../../../components/typeahead/useTypeahead';
-import { TypeaheadAnnouncer, TypeaheadStatus } from '../../../components/typeahead/TypeaheadStatus';
 
 interface CustomerPickerProps {
   value: CustomerOption | null;
