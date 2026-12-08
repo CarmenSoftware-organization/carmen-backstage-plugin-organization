@@ -1,16 +1,19 @@
 import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
-import { Card, CardContent } from '../../../../components/ui/card';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import { licenseStatus, isExpiringSoon } from '../../../../utils/buLicense';
-import { daysLeft } from '../../../../shared/tenancy/licenses/licenseDates';
-import { useI18n } from '../../../../hooks/useI18n';
-import { useExpiryThresholds } from '../../../../context/ExpiryThresholdContext';
-import type { BusinessUnitLicense, Subscription } from '../../../../types';
-import type { BusinessUnitSubscriptions } from '../../../../shared/tenancy/businessUnitEdit/useBusinessUnitSubscriptions';
-import { LicenseTimeline, useCoverageWindow } from '../../../../shared/tenancy/businessUnitEdit/LicenseTimeline';
-import { SubscriptionRows } from '../../../../shared/tenancy/businessUnitEdit/SubscriptionRows';
+import { Card, CardContent, Badge, Button } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useExpiryThresholds } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  buLicenseStatus as licenseStatus,
+  isBuLicenseExpiringSoon as isExpiringSoon,
+} from '@carmen/backstage-plugin-sdk/utils';
+import {
+  daysLeft,
+  type BusinessUnitSubscriptions,
+  LicenseTimeline,
+  useCoverageWindow,
+  SubscriptionRows,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { BusinessUnitLicense, Subscription } from '@carmen/backstage-plugin-sdk/types';
 import { LicenseSectionHeader } from './LicenseSectionHeader';
 
 interface BusinessUnitLicensesCardProps {

@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import type { ComponentProps } from 'react';
 import BusinessUnitLicensesCard from './BusinessUnitLicensesCard';
-import type { BusinessUnitLicense } from '../../../../types';
+import type { BusinessUnitLicense } from '@carmen/backstage-plugin-sdk/types';
 
 /**
  * เกณฑ์ "ใกล้หมดอายุ" ย้ายจาก constant ไปเป็นค่าตั้งใน Backstage Config คอมโพเนนต์จึงอ่านผ่าน

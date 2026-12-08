@@ -49,7 +49,7 @@ vi.mock('../../../services/clusterService', () => ({
 }));
 
 import ClusterManagement from './ClusterManagement';
-import clusterService from '../../../services/clusterService';
+import { clusterService } from '@carmen/backstage-plugin-sdk/api';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

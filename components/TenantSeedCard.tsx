@@ -1,15 +1,21 @@
 import { useMemo, useState, type ReactElement } from 'react';
 import { Sprout, Loader2, RefreshCw, Play, ChevronDown, ChevronRight } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../../../components/ui/card';
-import { Button } from '../../../components/ui/button';
-import { Badge } from '../../../components/ui/badge';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
-import { Tooltip } from '../../../components/ui/tooltip';
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  Button,
+  Badge,
+  ConfirmDialog,
+  Tooltip,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { tenantSeedService } from '@carmen/backstage-plugin-sdk/api';
+import { handleSeedError } from '@carmen/backstage-plugin-sdk/utils';
+import type { TenantSeedStatus, SeedProgressEvent } from '@carmen/backstage-plugin-sdk/types';
 import { toast } from 'sonner';
-import { handleSeedError } from '../../../utils/seedError';
-import tenantSeedService from '../../../services/tenantSeedService';
-import type { TenantSeedStatus, SeedProgressEvent } from '../../../types';
-import { useI18n } from '../../../hooks/useI18n';
 
 interface TenantSeedCardProps {
   buId: string;

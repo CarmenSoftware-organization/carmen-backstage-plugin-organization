@@ -1,6 +1,6 @@
 import { toast } from 'sonner';
-import { getErrorDetail } from '../../../../utils/errorParser';
-import type { TFunction } from '../../../../i18n/types';
+import { getErrorDetail } from '@carmen/backstage-plugin-sdk/utils';
+import type { TFunction } from '@carmen/backstage-plugin-sdk/i18n';
 import type { NotesAdapter } from './types';
 
 /**

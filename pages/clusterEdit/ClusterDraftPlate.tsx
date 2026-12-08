@@ -1,11 +1,8 @@
 import { Building2 } from 'lucide-react';
-import { Card } from '../../../../components/ui/card';
-import { BrandMark } from '../../../../components/BrandMark';
-import { StatusToggle } from '../../../../components/StatusToggle';
-import { cn } from '../../../../lib/utils';
-import { AllocationTicks } from '../../../../shared/tenancy/clusterAdmin/AllocationTicks';
-import type { ClusterFormData } from '../../../../shared/tenancy/clusterManagement/ClusterIdentityFields';
-import { useI18n } from '../../../../hooks/useI18n';
+import { Card, BrandMark, StatusToggle } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import { AllocationTicks, type ClusterFormData } from '@carmen/backstage-plugin-sdk/tenancy';
 
 export interface ClusterDraftPlateProps {
   formData: ClusterFormData;

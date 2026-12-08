@@ -1,10 +1,15 @@
 import React from 'react';
-import { Badge } from '../../../../../components/ui/badge';
-import { CollapsibleSection, InlineField, type InlineOption } from '../../../../../shared/tenancy/businessUnitEdit/shared';
-import { useI18n } from '../../../../../hooks/useI18n';
-import type { TFunction } from '../../../../../i18n/types';
-import type { SectionFieldProps, DefaultCurrency } from '../../../../../shared/tenancy/businessUnitEdit/types';
-import type { TenantCurrency } from '../../../../../types';
+import { Badge } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  CollapsibleSection,
+  InlineField,
+  type InlineOption,
+  type SectionFieldProps,
+  type DefaultCurrency,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { TFunction } from '@carmen/backstage-plugin-sdk/i18n';
+import type { TenantCurrency } from '@carmen/backstage-plugin-sdk/types';
 
 interface CalculationSettingsSectionProps extends SectionFieldProps {
   defaultCurrency: DefaultCurrency | null;

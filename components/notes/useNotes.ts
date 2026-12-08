@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { getErrorDetail } from '../../../../utils/errorParser';
-import { useI18n } from '../../../../hooks/useI18n';
-import type { Note } from '../../../../types';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { getErrorDetail } from '@carmen/backstage-plugin-sdk/utils';
+import type { Note } from '@carmen/backstage-plugin-sdk/types';
 import type { NotesAdapter } from './types';
 
 export const NOTES_PER_PAGE = 20;

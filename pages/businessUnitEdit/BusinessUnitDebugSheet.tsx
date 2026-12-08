@@ -1,5 +1,5 @@
 import React from 'react';
-import { DevDebugSheet } from '../../../../components/ui/dev-debug-sheet';
+import { DevDebugSheet } from '@carmen/backstage-plugin-sdk/ui';
 
 interface BusinessUnitDebugSheetProps {
   rawResponse: unknown;

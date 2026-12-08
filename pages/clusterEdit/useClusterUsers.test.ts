@@ -8,7 +8,7 @@ vi.mock('../../../../services/api', () => ({
 vi.mock('../../../../services/userService', () => ({ default: { getAll: vi.fn() } }));
 
 import { useClusterUsers } from './useClusterUsers';
-import api from '../../../../services/api';
+import { api } from '@carmen/backstage-plugin-sdk/api';
 import { toast } from 'sonner';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;

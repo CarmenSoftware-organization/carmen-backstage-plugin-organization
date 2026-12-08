@@ -2,37 +2,51 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import { Download, Loader2, ScrollText, SlidersHorizontal, Plus } from 'lucide-react';
 import { toast } from 'sonner';
-import { Card, CardContent } from '../../../../components/ui/card';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import { Input } from '../../../../components/ui/input';
-import { Label } from '../../../../components/ui/label';
-import { Textarea } from '../../../../components/ui/textarea';
-import { DataTable } from '../../../../components/ui/data-table';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
 import {
+  Card,
+  CardContent,
+  Badge,
+  Button,
+  Input,
+  Label,
+  Textarea,
+  DataTable,
+  ConfirmDialog,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '../../../../components/ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../../components/ui/select';
-import { EmptyState } from '../../../../components/EmptyState';
-import { TableSkeleton } from '../../../../components/TableSkeleton';
-import Can from '../../../../components/Can';
-import { useI18n } from '../../../../hooks/useI18n';
-import { cn } from '../../../../lib/utils';
-import aiCreditService from '../../../../services/aiCreditService';
-import { generateCSV, downloadCSV } from '../../../../utils/csvExport';
-import { getErrorDetail } from '../../../../utils/errorParser';
-import { isVersionConflict, notifyVersionConflict } from '../../../../utils/docVersion';
-import { readStoredPerpage } from '../../../../utils/pageRange';
-import { fmtPct, meterWidth } from '../../../../utils/storageQuota';
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  EmptyState,
+  TableSkeleton,
+  Can,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { aiCreditService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  cn,
+  generateCSV,
+  downloadCSV,
+  getErrorDetail,
+  isVersionConflict,
+  notifyVersionConflict,
+  readStoredPerpage,
+  fmtPct,
+  meterWidth,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type {
+  AiCreditBalance,
+  AiCreditLedgerEntry,
+  AiCreditLicense,
+} from '@carmen/backstage-plugin-sdk/types';
 import { LicenseSectionHeader } from './LicenseSectionHeader';
-import type { AiCreditBalance, AiCreditLedgerEntry, AiCreditLicense } from '../../../../types';
-import type { TKey } from '../../../../i18n/types';
 
 interface BusinessUnitAiCreditCardProps {
   buId: string;

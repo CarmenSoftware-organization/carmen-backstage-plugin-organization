@@ -1,27 +1,31 @@
 import { useMemo, useState } from 'react';
 import { RefreshCw, UserPlus, Trash2 } from 'lucide-react';
-import { Badge } from '../../../../../components/ui/badge';
-import { Button } from '../../../../../components/ui/button';
-import { ConfirmDialog } from '../../../../../components/ui/confirm-dialog';
 import {
+  Badge,
+  Button,
+  ConfirmDialog,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-} from '../../../../../components/ui/table';
+  SortableTableHead,
+  SeatCell,
+  SeatOverQuotaBanner,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  cycleSort,
+  sortRows,
+  type SortState,
+  HIT_SLOP_44,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { ClusterUser } from '@carmen/backstage-plugin-sdk/types';
 import { TableToolbar } from '../TableToolbar';
 import { BulkActionBar, type BulkAction } from '../BulkActionBar';
 import { InlineCell } from '../InlineCell';
-import { SortableTableHead } from '../../../../../components/SortableTableHead';
-import { cycleSort, sortRows, type SortState } from '../../../../../utils/tableSort';
-import { HIT_SLOP_44 } from '../../../../../lib/hitSlop';
-import type { ClusterUser } from '../../../../../types';
-import { SeatCell } from '../../../../../components/clusterSeat/SeatCell';
 import { SeatActions } from '../../../components/clusterSeat/SeatActions';
-import { SeatOverQuotaBanner } from '../../../../../components/clusterSeat/SeatOverQuotaBanner';
-import { useI18n } from '../../../../../hooks/useI18n';
 
 export interface UsersSectionProps {
   clusterId: string;

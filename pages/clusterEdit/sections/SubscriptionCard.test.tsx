@@ -20,8 +20,8 @@ vi.mock('../../../../../context/AuthContext', () => ({
 }));
 
 import { SubscriptionCard } from './SubscriptionCard';
-import subscriptionService from '../../../../../services/subscriptionService';
-import type { Subscription } from '../../../../../types';
+import { subscriptionService } from '@carmen/backstage-plugin-sdk/api';
+import type { Subscription } from '@carmen/backstage-plugin-sdk/types';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

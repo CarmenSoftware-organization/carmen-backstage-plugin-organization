@@ -1,23 +1,26 @@
 import React, { useMemo, useState } from 'react';
-import { Input } from '../../../../../components/ui/input';
-import { Label } from '../../../../../components/ui/label';
-import { Button } from '../../../../../components/ui/button';
 import {
+  Input,
+  Label,
+  Button,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-} from '../../../../../components/ui/table';
+  SortableTableHead,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cycleSort, sortRows, type SortState } from '@carmen/backstage-plugin-sdk/utils';
+import {
+  CollapsibleSection,
+  selectClassName,
+  type SectionFieldProps,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { BusinessUnitConfig } from '@carmen/backstage-plugin-sdk/types';
 import { Plus, Trash2 } from 'lucide-react';
-import { CollapsibleSection, selectClassName } from '../../../../../shared/tenancy/businessUnitEdit/shared';
-import { useI18n } from '../../../../../hooks/useI18n';
-import type { BusinessUnitConfig } from '../../../../../types';
-import type { SectionFieldProps } from '../../../../../shared/tenancy/businessUnitEdit/types';
-import { SortableTableHead } from '../../../../../components/SortableTableHead';
 import { isAttachmentKey } from '../../../constants/attachmentTypes';
-import { cycleSort, sortRows, type SortState } from '../../../../../utils/tableSort';
 
 interface ConfigurationSectionProps extends SectionFieldProps {
   onConfigChange: (index: number, field: keyof BusinessUnitConfig, value: string) => void;

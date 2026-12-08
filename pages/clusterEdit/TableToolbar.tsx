@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react';
-import { Input } from '../../../../components/ui/input';
-import { cn } from '../../../../lib/utils';
-import { useI18n } from '../../../../hooks/useI18n';
+import { Input } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
 
 export interface FilterChip {
   key: string;

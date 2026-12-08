@@ -1,59 +1,88 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
+import {
+  useGlobalShortcuts,
+  Layout,
+  PageHeader,
+  Can,
+  ActivityTrailSheet,
+  AUDIT_RECORDING_STARTED_ON_PHASE_2,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  ConfirmDialog,
+  Skeleton,
+} from '@carmen/backstage-plugin-sdk/ui';
+import {
+  toClusterOption,
+  useHydratedOptions,
+  hydrateByKeys,
+  useUnsavedChanges,
+  useI18n,
+  useAuth,
+  useFeature,
+} from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  businessUnitService,
+  clusterService,
+  currencyService,
+  businessUnitLicenseService,
+  businessUnitInterfaceLicenseService,
+} from '@carmen/backstage-plugin-sdk/api';
+import {
+  validateField,
+  getErrorDetail,
+  parseApiError,
+  devLog,
+  getDocVersion,
+  isVersionConflict,
+  notifyVersionConflict,
+  normalizeAudit,
+  UNRESOLVED_CLUSTER_ID,
+  BACKSTAGE_SCOPED_RECORD,
+  sumActiveLicenses,
+  buLicenseStatus as licenseStatus,
+  toSeatPool,
+} from '@carmen/backstage-plugin-sdk/utils';
+import {
+  initialFormData,
+  aliasBound,
+  type DefaultCurrency,
+  type BusinessUnitFormData,
+  useBusinessUnitUsers,
+  useLicenseLedger,
+  BusinessUnitUsersCard,
+  LicenseSummaryStrip,
+  useBusinessUnitSubscriptions,
+  HeroName,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type {
+  Cluster,
+  BusinessUnitConfig,
+  TenantCurrency,
+  BusinessUnit,
+  BusinessUnitLicense,
+  InterfaceLicense,
+  BuStorageQuotaView,
+} from '@carmen/backstage-plugin-sdk/types';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
-import Can from '../../../components/Can';
-import { ActivityTrailSheet } from '../../../components/activityTrail/ActivityTrailSheet';
-import { AUDIT_RECORDING_STARTED_ON_PHASE_2 } from '../../../components/activityTrail/constants';
-import businessUnitService from '../../../services/businessUnitService';
-import clusterService from '../../../services/clusterService';
-import { toClusterOption } from '../../../hooks/useClusterSearch';
-import { useHydratedOptions, hydrateByKeys } from '../../../hooks/useHydratedOptions';
-import currencyService from '../../../services/currencyService';
-import { Button } from '../../../components/ui/button';
-import { Card, CardContent, CardHeader } from '../../../components/ui/card';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
 import { Save, X, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { validateField } from '../../../utils/validation';
-import { getErrorDetail, parseApiError, devLog } from '../../../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../utils/docVersion';
-import { normalizeAudit } from '../../../utils/audit';
-import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
-import { useI18n } from '../../../hooks/useI18n';
-import { Skeleton } from '../../../components/ui/skeleton';
-import type { Cluster, BusinessUnitConfig, TenantCurrency, BusinessUnit, BusinessUnitLicense, InterfaceLicense, BuStorageQuotaView } from '../../../types';
-import { useAuth } from '../../../context/AuthContext';
-import { UNRESOLVED_CLUSTER_ID, BACKSTAGE_SCOPED_RECORD } from '../../../utils/permissions';
 import TenantMigrationCard from '../components/TenantMigrationCard';
 import TenantSeedCard from '../components/TenantSeedCard';
-import { initialFormData, aliasBound } from '../../../shared/tenancy/businessUnitEdit/types';
-import type { DefaultCurrency, BusinessUnitFormData } from '../../../shared/tenancy/businessUnitEdit/types';
 import { readAttachmentPolicy, type AttachmentPolicyValue } from './businessUnitEdit/sections/AttachmentPolicySection';
 import { ATTACHMENT_KEYS, ATTACHMENT_MAX_MB, isAttachmentKey } from '../constants/attachmentTypes';
-import { useBusinessUnitUsers } from '../../../shared/tenancy/businessUnitEdit/useBusinessUnitUsers';
-import businessUnitLicenseService from '../../../services/businessUnitLicenseService';
-import businessUnitInterfaceLicenseService from '../../../services/businessUnitInterfaceLicenseService';
 import businessUnitNoteService from '../services/businessUnitNoteService';
 import { NotesSection } from '../components/notes/NotesSection';
-import { useLicenseLedger } from '../../../shared/tenancy/licenses/useLicenseLedger';
-import { sumActiveLicenses, licenseStatus } from '../../../utils/buLicense';
 import BusinessUnitBrandingCard from './businessUnitEdit/BusinessUnitBrandingCard';
-import BusinessUnitUsersCard from '../../../shared/tenancy/businessUnitEdit/BusinessUnitUsersCard';
 import BusinessUnitLicensesCard from './businessUnitEdit/BusinessUnitLicensesCard';
 import BusinessUnitInterfaceLicensesCard from './businessUnitEdit/BusinessUnitInterfaceLicensesCard';
 import BusinessUnitAiCreditCard from './businessUnitEdit/BusinessUnitAiCreditCard';
 import { BuStorageQuotaCard } from '../components/BuStorageQuotaCard';
-import { LicenseSummaryStrip } from '../../../shared/tenancy/businessUnitEdit/LicenseSummaryStrip';
-import { useBusinessUnitSubscriptions } from '../../../shared/tenancy/businessUnitEdit/useBusinessUnitSubscriptions';
 import BusinessUnitDebugSheet from './businessUnitEdit/BusinessUnitDebugSheet';
 import BusinessUnitDocument from './businessUnitEdit/BusinessUnitDocument';
 import BusinessUnitCustomerCard from './businessUnitEdit/BusinessUnitCustomerCard';
-import { HeroName } from '../../../shared/tenancy/businessUnitEdit/HeroName';
-import { toSeatPool } from '../../../utils/seatPool';
 import { isBuTabId, tabsWithErrors, type BuTab, type BuTabId } from './businessUnitEdit/BusinessUnitTabs';
-import { useFeature } from '../../../hooks/useFeature';
 
 // The seat pool needs users_count / total_max_license_users, which ClusterOption does not carry,
 // so the current cluster is hydrated whole — one id-scoped request instead of the full list.

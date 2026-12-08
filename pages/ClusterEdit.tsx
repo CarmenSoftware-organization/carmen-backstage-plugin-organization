@@ -1,30 +1,48 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
-import clusterService from '../../../services/clusterService';
-import { toSeatPool } from '../../../utils/seatPool';
-import { fetchAllBusinessUnits } from '../../../utils/fetchAllBusinessUnits';
-import { Button } from '../../../components/ui/button';
-import { Input } from '../../../components/ui/input';
-import { Label } from '../../../components/ui/label';
-import { Card, CardContent } from '../../../components/ui/card';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '../../../components/ui/dialog';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
+import {
+  Layout,
+  PageHeader,
+  Button,
+  Input,
+  Label,
+  Card,
+  CardContent,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DevDebugSheet,
+  BackLink,
+  EmptyState,
+  useGlobalShortcuts,
+  Skeleton,
+  TableSkeleton,
+  ActivityTrailSheet,
+  Can,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useUnsavedChanges, useAuth, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { clusterService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  toSeatPool,
+  fetchAllBusinessUnits,
+  validateField,
+  getErrorDetail,
+  devLog,
+  isNotFoundError,
+  getDocVersion,
+  isVersionConflict,
+  notifyVersionConflict,
+  normalizeAudit,
+  UNRESOLVED_CLUSTER_ID,
+  PERPETUAL_END_DATE,
+} from '@carmen/backstage-plugin-sdk/utils';
+import { type ClusterFormData, toIsoEndOfDay } from '@carmen/backstage-plugin-sdk/tenancy';
+import type { BusinessUnit } from '@carmen/backstage-plugin-sdk/types';
 import { Save, X, UserPlus, Search, Loader2, SearchX } from 'lucide-react';
-import { BackLink } from '../../../components/BackLink';
 import { toast } from 'sonner';
-import { EmptyState } from '../../../components/EmptyState';
-import { validateField } from '../../../utils/validation';
-import { getErrorDetail, devLog, isNotFoundError } from '../../../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../utils/docVersion';
-import { normalizeAudit } from '../../../utils/audit';
-import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
-import { useAuth } from '../../../context/AuthContext';
-import { Skeleton } from '../../../components/ui/skeleton';
-import { TableSkeleton } from '../../../components/TableSkeleton';
-import type { ClusterFormData } from '../../../shared/tenancy/clusterManagement/ClusterIdentityFields';
 import { ClusterCreateForm } from './clusterManagement/ClusterCreateForm';
 import { ClusterPlate } from './clusterEdit/ClusterPlate';
 import { ClusterDraftPlate } from './clusterEdit/ClusterDraftPlate';
@@ -35,13 +53,6 @@ import { BusinessUnitsSection } from './clusterEdit/sections/BusinessUnitsSectio
 import { SubscriptionCard } from './clusterEdit/sections/SubscriptionCard';
 import { UsersSection } from './clusterEdit/sections/UsersSection';
 import { useClusterUsers, type SearchUser } from './clusterEdit/useClusterUsers';
-import { ActivityTrailSheet } from '../../../components/activityTrail/ActivityTrailSheet';
-import Can from '../../../components/Can';
-import { UNRESOLVED_CLUSTER_ID } from '../../../utils/permissions';
-import { PERPETUAL_END_DATE } from '../../../utils/clusterLicense';
-import { toIsoEndOfDay } from '../../../shared/tenancy/licenses/licenseDates';
-import type { BusinessUnit } from '../../../types';
-import { useI18n } from '../../../hooks/useI18n';
 
 const CLUSTER_NOTE_PERMISSIONS = { view: 'cluster_note.view', manage: 'cluster_note.manage' } as const;
 

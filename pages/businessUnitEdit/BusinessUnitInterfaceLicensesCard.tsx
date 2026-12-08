@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight, Plus } from 'lucide-react';
-import { Card, CardContent } from '../../../../components/ui/card';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import { daysLeft, fmtCoverageRange } from '../../../../shared/tenancy/licenses/licenseDates';
-import { useI18n } from '../../../../hooks/useI18n';
-import { LicenseTimeline, useCoverageWindow } from '../../../../shared/tenancy/businessUnitEdit/LicenseTimeline';
+import { Card, CardContent, Badge, Button } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useExpiryThresholds } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  daysLeft,
+  fmtCoverageRange,
+  LicenseTimeline,
+  useCoverageWindow,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { InterfaceLicense } from '@carmen/backstage-plugin-sdk/types';
 import { LicenseSectionHeader } from './LicenseSectionHeader';
-import { useExpiryThresholds } from '../../../../context/ExpiryThresholdContext';
-import type { InterfaceLicense } from '../../../../types';
 
 interface BusinessUnitInterfaceLicensesCardProps {
   licenses: InterfaceLicense[];

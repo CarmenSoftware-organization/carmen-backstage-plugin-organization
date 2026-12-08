@@ -1,9 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import CalculationSettingsSection from './CalculationSettingsSection';
-import { initialFormData } from '../../../../../shared/tenancy/businessUnitEdit/types';
-import type { SectionFieldProps } from '../../../../../shared/tenancy/businessUnitEdit/types';
-import type { TenantCurrency } from '../../../../../types';
+import { initialFormData, type SectionFieldProps } from '@carmen/backstage-plugin-sdk/tenancy';
+import type { TenantCurrency } from '@carmen/backstage-plugin-sdk/types';
 
 const label = () => 'Average';
 

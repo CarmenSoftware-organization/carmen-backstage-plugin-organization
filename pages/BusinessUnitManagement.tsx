@@ -1,47 +1,70 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
+import {
+  useGlobalShortcuts,
+  Layout,
+  PageHeader,
+  Button,
+  Badge,
+  Card,
+  CardContent,
+  CardHeader,
+  Label,
+  DataTable,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  SearchInput,
+  ConfirmDialog,
+  ListEmptyState,
+  TableSkeleton,
+  DevDebugSheet,
+  Can,
+  ActivityTrailSheet,
+  useRowActivityTrail,
+  AUDIT_RECORDING_STARTED_ON_PHASE_2,
+  BrandMark,
+  auditColumns,
+  AuditMeta,
+  BulkDeleteDialog,
+  type BulkDeletePlan,
+  BulkSelectionBar,
+  usePageSelection,
+  summarizeBulkDelete,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n, useAuth } from '@carmen/backstage-plugin-sdk/hooks';
+import { businessUnitService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  getErrorDetail,
+  devLog,
+  generateCSV,
+  downloadCSV,
+  UNRESOLVED_CLUSTER_ID,
+  normalizeAudit,
+  auditCsvFields,
+  outOfRangePage,
+  readStoredPerpage,
+} from '@carmen/backstage-plugin-sdk/utils';
+import {
+  AliasConflictBanner,
+  useAliasConflicts,
+  aliasConflictColumns,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type {
+  BuSummaryData,
+  BusinessUnit,
+  PaginateParams,
+} from '@carmen/backstage-plugin-sdk/types';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
-import businessUnitService from '../../../services/businessUnitService';
-import { getErrorDetail, devLog } from '../../../utils/errorParser';
-import { Button } from '../../../components/ui/button';
-import { Badge } from '../../../components/ui/badge';
-import { Card, CardContent, CardHeader } from '../../../components/ui/card';
-import { Label } from '../../../components/ui/label';
-import { DataTable } from '../../../components/ui/data-table';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '../../../components/ui/sheet';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../../components/ui/dropdown-menu';
 import { Plus, Pencil, Trash2, MoreHorizontal, Filter, X, Building2, Download, History } from "lucide-react";
 import { toast } from 'sonner';
-import { SearchInput } from '../../../components/SearchInput';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
-import { ListEmptyState } from '../../../components/ListEmptyState';
-import { generateCSV, downloadCSV } from '../../../utils/csvExport';
-import { TableSkeleton } from '../../../components/TableSkeleton';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import Can from '../../../components/Can';
-import { ActivityTrailSheet } from '../../../components/activityTrail/ActivityTrailSheet';
-import { useRowActivityTrail } from '../../../components/activityTrail/useRowActivityTrail';
-import { AUDIT_RECORDING_STARTED_ON_PHASE_2 } from '../../../components/activityTrail/constants';
-import { UNRESOLVED_CLUSTER_ID } from '../../../utils/permissions';
-import { BrandMark } from '../../../components/BrandMark';
 import { BuSummary } from './businessUnitManagement/BuSummary';
-import { AliasConflictBanner } from '../../../shared/tenancy/businessUnitManagement/AliasConflictBanner';
-import { useAliasConflicts } from '../../../shared/tenancy/businessUnitManagement/aliasConflicts';
-import { aliasConflictColumns } from '../../../shared/tenancy/businessUnitManagement/aliasConflictColumns';
-import { auditColumns } from '../../../components/auditColumns';
-import { AuditMeta } from '../../../components/AuditMeta';
-import { normalizeAudit, auditCsvFields } from '../../../utils/audit';
-import { outOfRangePage, readStoredPerpage } from '../../../utils/pageRange';
-import { useI18n } from '../../../hooks/useI18n';
-import { useAuth } from '../../../context/AuthContext';
-import { BulkDeleteDialog, type BulkDeletePlan } from '../../../components/bulkDelete/BulkDeleteDialog';
-import { BulkSelectionBar } from '../../../components/bulkDelete/BulkSelectionBar';
-import { usePageSelection } from '../../../components/bulkDelete/usePageSelection';
-import { summarizeBulkDelete } from '../../../components/bulkDelete/summarizeBulkDelete';
-import type { BuSummaryData } from '../../../types';
-import type { BusinessUnit, PaginateParams } from '../../../types';
 import type { ColumnDef } from '@tanstack/react-table';
 
 const getStoredJSON = <T,>(key: string, fallback: T): T => {

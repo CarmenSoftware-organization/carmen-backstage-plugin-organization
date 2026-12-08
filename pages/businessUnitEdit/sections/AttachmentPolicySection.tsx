@@ -1,10 +1,7 @@
 import React from 'react';
-import { Input } from '../../../../../components/ui/input';
-import { Label } from '../../../../../components/ui/label';
-import { Button } from '../../../../../components/ui/button';
-import { CollapsibleSection } from '../../../../../shared/tenancy/businessUnitEdit/shared';
-import { useI18n } from '../../../../../hooks/useI18n';
-import type { SectionFieldProps } from '../../../../../shared/tenancy/businessUnitEdit/types';
+import { Input, Label, Button } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { CollapsibleSection, type SectionFieldProps } from '@carmen/backstage-plugin-sdk/tenancy';
 import {
   ATTACHMENT_DEFAULT_MAX_MB,
   ATTACHMENT_DEFAULT_TYPES,

@@ -1,16 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Card, CardContent, CardHeader } from '../../../../components/ui/card';
-import { Badge } from '../../../../components/ui/badge';
-import businessUnitLicenseService from '../../../../services/businessUnitLicenseService';
-import businessUnitInterfaceLicenseService from '../../../../services/businessUnitInterfaceLicenseService';
-import { useBusinessUnitSubscriptions } from '../../../../shared/tenancy/businessUnitEdit/useBusinessUnitSubscriptions';
-import { sumActiveLicenses, licenseStatus } from '../../../../utils/buLicense';
-import { fmtCoverageRange } from '../../../../shared/tenancy/licenses/licenseDates';
-import { devLog } from '../../../../utils/errorParser';
-import { useAuth } from '../../../../context/AuthContext';
-import { useI18n } from '../../../../hooks/useI18n';
-import type { BusinessUnitLicense, CustomerBusinessUnit, InterfaceLicense } from '../../../../types';
+import { Card, CardContent, CardHeader, Badge } from '@carmen/backstage-plugin-sdk/ui';
+import { useAuth, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  businessUnitLicenseService,
+  businessUnitInterfaceLicenseService,
+} from '@carmen/backstage-plugin-sdk/api';
+import {
+  sumActiveLicenses,
+  buLicenseStatus as licenseStatus,
+  devLog,
+} from '@carmen/backstage-plugin-sdk/utils';
+import {
+  useBusinessUnitSubscriptions,
+  fmtCoverageRange,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type {
+  BusinessUnitLicense,
+  CustomerBusinessUnit,
+  InterfaceLicense,
+} from '@carmen/backstage-plugin-sdk/types';
 
 const unwrap = <T,>(res: unknown): T[] => {
   const r = res as { data?: unknown } | T[] | null | undefined;

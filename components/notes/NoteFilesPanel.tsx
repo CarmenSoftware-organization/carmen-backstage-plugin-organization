@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { NoteFileIcon } from './NoteFileIcon';
-import { Skeleton } from '../../../../components/ui/skeleton';
-import { AuditMeta } from '../../../../components/AuditMeta';
-import { useI18n } from '../../../../hooks/useI18n';
-import { cn } from '../../../../lib/utils';
-import { devLog } from '../../../../utils/errorParser';
+import { Skeleton, AuditMeta } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn, devLog } from '@carmen/backstage-plugin-sdk/utils';
+import type { NoteFile } from '@carmen/backstage-plugin-sdk/types';
 import { openNoteFile } from './openNoteFile';
-import type { NoteFile } from '../../../../types';
 import type { NotesAdapter } from './types';
 
 interface NoteFilesPanelProps {

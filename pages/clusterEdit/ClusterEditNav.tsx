@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { cn } from '../../../../lib/utils';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
 import { useScrollSpy } from './useScrollSpy';
-import { useI18n } from '../../../../hooks/useI18n';
 
 export interface NavItem {
   id: string;

@@ -1,18 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { Input } from '../../../../../components/ui/input';
-import { Label } from '../../../../../components/ui/label';
-import { Button } from '../../../../../components/ui/button';
-import Can from '../../../../../components/Can';
+import { Input, Label, Button, Can } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { databasePoolService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  generateSchemaName,
+  getErrorDetail,
+  fetchAllPages,
+  type PagedResponse,
+} from '@carmen/backstage-plugin-sdk/utils';
+import {
+  CollapsibleSection,
+  ReadOnlyText,
+  selectClassName,
+  type SectionFieldProps,
+} from '@carmen/backstage-plugin-sdk/tenancy';
+import type { DatabasePool } from '@carmen/backstage-plugin-sdk/types';
 import { Loader2, Wand2 } from 'lucide-react';
-import databasePoolService from '../../../../../services/databasePoolService';
-import { generateSchemaName } from '../../../../../utils/databasePool';
-import { getErrorDetail } from '../../../../../utils/errorParser';
-import { fetchAllPages, type PagedResponse } from '../../../../../utils/fetchAllPages';
-import { CollapsibleSection, ReadOnlyText, selectClassName } from '../../../../../shared/tenancy/businessUnitEdit/shared';
-import { useI18n } from '../../../../../hooks/useI18n';
-import type { DatabasePool } from '../../../../../types';
-import type { SectionFieldProps } from '../../../../../shared/tenancy/businessUnitEdit/types';
 
 interface DatabaseConnectionSectionProps extends SectionFieldProps {
   onPoolChange: (field: 'database_pool_id' | 'db_schema', value: string) => void;

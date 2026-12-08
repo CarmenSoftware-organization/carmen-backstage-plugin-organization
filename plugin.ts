@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import { Network, Building2, Receipt } from 'lucide-react';
-import type { BackstagePlugin } from '../types';
+import type { BackstagePlugin } from '@carmen/backstage-plugin-sdk';
 
 /**
  * Organization plugin — ถอดออกได้โดยลบบรรทัดใน `src/plugins/registry.ts` · ปิดชั่วคราวได้ที่ /backstage/features
@@ -16,7 +16,7 @@ const CustomerEdit = lazy(() => import('./pages/CustomerEdit'));
 const plugin: BackstagePlugin = {
   id: 'organization',
   name: 'Organization',
-  version: '1.0.0',
+  version: '1.0.1',
   routes: [
     {
       path: '/clusters',
